@@ -1,16 +1,16 @@
 {
-  "issued": "936 AM EST Sun Nov 29 2026",
-  "generated_utc": "2026-11-29T17:12:37Z",
+  "issued": "234 PM EST Sun Nov 29 2026",
+  "generated_utc": "2026-11-29T22:08:37Z",
   "zone": "GMZ836",
   "verdict": "caution",
-  "summary": "Boatable, but keep an eye on the sky. Winds 5\u201310 kt, light chop on the bay. Isolated storms possible, mostly afternoon.",
+  "summary": "Boatable, but keep an eye on the sky. Winds 5 kt, bay smooth. Isolated storms possible, mostly afternoon.",
   "wind": {
     "dir": "E",
-    "speed": "5\u201310 kt"
+    "speed": "5 kt"
   },
-  "water": "Light chop",
+  "water": "Smooth",
   "storms": "Isolated storms",
-  "rain_pct": 18,
+  "rain_pct": 23,
   "gulf_seas": "Around 2 feet",
   "source": "NWS Tampa Bay, Coastal Waters Forecast (CWFTBW)",
   "url": "https://weather.brianbeals.com/"
