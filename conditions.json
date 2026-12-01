@@ -1,17 +1,17 @@
 {
-  "issued": "324 AM EST Mon Nov 30 2026",
-  "generated_utc": "2026-11-30T10:21:24Z",
+  "issued": "821 PM EST Mon Nov 30 2026",
+  "generated_utc": "2026-12-01T03:57:45Z",
   "zone": "GMZ836",
   "verdict": "caution",
-  "summary": "Boatable, but keep an eye on the sky. Winds 5 kt, bay smooth. Scattered showers and storms build through the afternoon and evening and can spike local seas and gusts. Rain around 54%. Run the pass and any Gulf legs before early afternoon.",
+  "summary": "Boatable, but keep an eye on the sky. Winds 5 kt, light chop on the bay. Isolated storms possible, mostly afternoon. Rain around 30%.",
   "wind": {
-    "dir": "SE",
+    "dir": "N",
     "speed": "5 kt"
   },
-  "water": "Smooth",
-  "storms": "Scattered storms",
-  "rain_pct": 54,
-  "gulf_seas": "1 foot or less",
+  "water": "Light chop",
+  "storms": "Isolated storms",
+  "rain_pct": 30,
+  "gulf_seas": "1 foot or less, then around 2 feet",
   "source": "NWS Tampa Bay, Coastal Waters Forecast (CWFTBW)",
   "url": "https://weather.brianbeals.com/"
 }
