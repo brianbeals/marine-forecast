@@ -1,17 +1,17 @@
 {
-  "issued": "202 AM EST Fri Dec 11 2026",
-  "generated_utc": "2026-12-11T07:35:53Z",
+  "issued": "719 PM EST Fri Dec 11 2026",
+  "generated_utc": "2026-12-12T02:25:51Z",
   "zone": "GMZ836",
-  "verdict": "marginal",
-  "summary": "Marginal boating day. Winds 10\u201315 kt, choppy on the bay. No organized storms in the outlook.",
+  "verdict": "good",
+  "summary": "Good boating window. Winds 5\u201310 kt, light chop on the bay. No organized storms in the outlook.",
   "wind": {
-    "dir": "N",
-    "speed": "10\u201315 kt"
+    "dir": "NE",
+    "speed": "5\u201310 kt"
   },
-  "water": "Choppy",
+  "water": "Light chop",
   "storms": null,
   "rain_pct": 0,
-  "gulf_seas": "5 to 7 feet, occasionally to 9 feet",
+  "gulf_seas": "2 to 4 feet, occasionally to 5 feet",
   "source": "NWS Tampa Bay, Coastal Waters Forecast (CWFTBW)",
   "url": "https://weather.brianbeals.com/"
 }
