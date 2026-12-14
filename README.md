@@ -72,9 +72,8 @@ line as the wind chart.
   to the affected marine-zone forecast page, which keeps showing the warning text
   after the short-lived alert itself expires. Authoritative for warnings issued
   between builds; supersedes the baked CWF headline.
-- The harbor-cropped NEXRAD loop over an Esri basemap (World Street by day, Dark
-  Gray by night) with the coastline and labels layered above the radar so
-  geography survives a cell.
+- The harbor-cropped NEXRAD loop over OpenStreetMap tiles (dimmed in the dark
+  theme), with a pause button.
 - NEXRAD reflectivity sampled at several harbor points (Boca Grande Pass,
   Charlotte Harbor, Pine Island Sound, Burnt Store), classified by the n0q color
   ramp, then gated against MRMS 2-minute surface accumulation (`mrms_a2m`) at the
