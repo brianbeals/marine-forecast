@@ -1,9 +1,9 @@
 {
   "issued": "305 PM EST Mon Dec 14 2026",
-  "generated_utc": "2026-12-14T20:58:13Z",
+  "generated_utc": "2026-12-14T22:55:28Z",
   "zone": "GMZ836",
   "verdict": "no-go",
-  "summary": "No go. Small Craft Advisory in effect through Wednesday morning. Limiting factor: rough water on the bay. Winds 20\u201325 kt, rough on the bay. Scattered showers this evening. Scattered thunderstorms. Widespread showers after midnight. Storms can spike local seas and gusts fast. Rain around 93%.",
+  "summary": "No go (Small Craft Advisory). Limiting factor tonight: rough water on the bay. This evening and tonight: S 20\u201325 kt, rough on the bay. Scattered showers this evening. Scattered thunderstorms. Widespread showers after midnight. Storms can spike local seas and gusts fast. Rain around 93%.",
   "wind": {
     "dir": "S",
     "speed": "20\u201325 kt"
@@ -23,7 +23,7 @@
     "verdict": "no-go",
     "seas_ft": 6,
     "period_s": 5,
-    "summary": "Pass and Gulf run: No go. Gulf seas 6 ft. Small Craft Advisory in effect through Wednesday morning. No daylight left today."
+    "summary": "Pass and Gulf run: No go (Small Craft Advisory). Gulf seas 6 ft. No daylight left today."
   },
   "pass_current": {
     "station": "ACT8316",
