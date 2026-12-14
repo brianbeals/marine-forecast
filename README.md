@@ -21,8 +21,9 @@ static `index.html`:
 | FWC HAB current status (ArcGIS feature layer) | Red tide sample status near the harbor | No |
 | CO-OPS latest obs, Fort Myers 8725520 | Live wind + water temp | No |
 
-The page leads with a condition-based verdict line (chop, storm risk, and rain
-scored into a plain go / caution / marginal call), then situational lines: the
+The page leads with a condition-based verdict line (chop, storm risk, rain, and
+any advisory scored into a plain good / caution / marginal / no-go call), then
+situational lines: the
 NHC tropics outlook and a five-step red-tide stoplight (green none to red high,
 linked to the FWC map).
 
@@ -30,7 +31,13 @@ The tropics line is its own stoplight: green when no Atlantic development is
 expected and nothing is active, amber when formation areas are noted or a storm
 is active but distant, red when a system is within 500 nm or already in the Gulf.
 Named storms with no position data stay red, since guessing low on a hurricane is
-the wrong way to be wrong.
+the wrong way to be wrong. Out of season, when the newest outlook is more than
+two days old, the line says the season is over.
+
+A Small Craft Advisory or a warning that covers the day makes the verdict a no-go
+and the banner names it. Showers and thunderstorms are read separately, so
+"scattered showers" is never shown as a storm badge, and the banner's weather
+sentence is quoted from the forecast.
 
 Only the Atlantic basin counts. `CurrentStorms.json` carries every NHC basin, so
 an East Pacific hurricane off Baja arrives in the same feed as an Atlantic one.
@@ -42,8 +49,9 @@ nearshore wave reading (current + today's peak) for the pass run.
 
 A "Wind & gusts today" card charts the hourly sustained wind and gusts, marks the
 peak, shades each hour green / yellow / red for go / marginal / don't-go, and
-names the cleanest window, all from the raw gridpoint (gusts + rain). A live
-"now" line tracks the current hour across it.
+names the cleanest daylight window, all from the raw gridpoint (gusts + rain).
+Hours after sunset are shaded dark and never count, and hours under an advisory
+are don't-go. A live "now" line tracks the current Eastern hour across it.
 
 A Tides & Best Fishing section carries a per-day tide curve (cosine-interpolated
 between the highs and lows so it takes the real tide shape) with the best-bite
@@ -53,8 +61,11 @@ line as the wind chart.
 
 ### Live in the browser (on load, every 5 min)
 
-- Right-now observations (CO-OPS wind and water, KPGD sky, plus feels-like and
-  visibility when they cross a threshold worth showing).
+- Right-now observations (CO-OPS wind and water, KPGD sky, plus feels-like, from
+  heat index or wind chill, and visibility when they cross a threshold worth
+  showing).
+- A stale-forecast check: if NWS has had a newer issuance for 45 minutes and
+  this page hasn't picked it up, a ribbon says so.
 - Official NWS active alerts for the marine zones (GMZ836 harbor, GMZ856 Gulf)
   from `api.weather.gov/alerts/active`. Special Marine and Severe Thunderstorm
   warnings render red, Small Craft Advisories amber, at the top. Each alert links
@@ -73,7 +84,8 @@ line as the wind chart.
   surface-precip gate drops those false fires while n0q still sets the intensity
   wording. A no-coverage a2m pixel holds the n0q read rather than falsely clearing
   it. Posts a live storm ribbon as an early backstop before an official warning
-  (steps aside when one is up). MRMS is served from the same IEM host as the radar
+  (steps aside when one is up). Thunder is the red level, rain and showers amber,
+  and a live gust is flagged only when it beats the forecast's gust. MRMS is served from the same IEM host as the radar
   loop, so canvas readback needs no extra CORS.
 
 ## Deploy
@@ -89,6 +101,6 @@ America/New_York).
 ## What's here
 
 This repo holds the published site: the rendered `index.html`, the custom-domain
-`CNAME`, and the page assets. The build code that fetches the data and renders
+`CNAME`, `robots.txt`, and the page assets. The build code that fetches the data and renders
 the page lives in a separate private repository, so the pipeline itself isn't
 part of this repo.
