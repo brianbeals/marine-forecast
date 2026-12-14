@@ -11,7 +11,7 @@ static `index.html`:
 
 | Source | What | Required |
 |---|---|---|
-| api.weather.gov products (CWFTBW) | Wind, chop, Gulf seas, advisories | Yes. Stale/missing product aborts; last good page stays up |
+| api.weather.gov products (CWFTBW) | Wind, chop, Gulf seas, advisories | Yes. A missing product, or one more than 24 hours old, fails the build and the last good page stays up. An issuance already on the page is skipped |
 | CO-OPS predictions, Port Boca Grande 8725577 | Tides + fishing windows | No |
 | api.weather.gov gridpoints TBW/91,55 forecast | Air temps, sky, rain % per period | No |
 | api.weather.gov gridpoints TBW/91,55 (raw) | Hourly wind, gust, rain % for the timeline | No |
