@@ -16,6 +16,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Wind, chop, storms, tides, and live radar for Charlotte Harbor and Pine Island Sound, Burnt Store to Boca Grande Pass. Updated with every NWS issuance.">
+<link rel="canonical" href="https://weather.brianbeals.com/">
 <title>Charlotte Harbor &amp; Pine Island Sound &middot; Marine Forecast</title>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ed477040301247519620df8463426fc5"}'></script>
 <style>
@@ -43,7 +45,7 @@
   .banner.v1{border-left-color:var(--caution)}
   .banner.v2,.banner.v3{border-left-color:var(--risk)}
   .banner-note{margin-top:6px;font-size:.82rem;color:var(--note)}
-  #liveAlert:empty{display:none}
+  #liveAlert:empty,#staleNote:empty{display:none}
   .livealert{padding:11px 15px;border-radius:8px;margin:14px 0 12px;font-size:.9rem;
     font-weight:600;line-height:1.45;border:1px solid;border-left-width:5px}
   .livealert.lv-hi{background:#FDEDEC;border-color:#E6B0AA;border-left-color:var(--risk);color:#922B21}
@@ -237,20 +239,21 @@
       <div class="sub">Marine Forecast &middot; NWS Tampa Bay &middot; Zone GMZ836 &middot; Burnt Store</div>
     </div>
     <div class="hdr-right">
-      <div class="issued">Issued 126 PM EST Mon Dec 14 2026</div>
+      <div class="issued" data-issued="2026-12-14T13:26:00-05:00">Issued 126 PM EST Mon Dec 14 2026</div>
       <svg class="bbmark" viewBox="0 0 32 32" width="44" height="44" role="img" aria-label="Brian Beals"><rect width="32" height="32" rx="7" fill="#1E3A5F"/><text x="16" y="16.5" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="-apple-system,system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="-0.04em">BB</text></svg>
     </div>
   </header>
 
   <main>
   <div id="nwsAlerts" role="status"></div>
+  <div id="staleNote" role="status"></div>
   <div class="advisory">&#9888; SMALL CRAFT ADVISORY IN EFFECT THROUGH WEDNESDAY MORNING</div>
   <div id="liveAlert" role="status"></div>
-  <div class="banner v3">
+  <div class="banner v3" data-fcst-gust="26">
     <b>Monday, December 14, 2026.</b> No go. Small Craft Advisory in effect through Wednesday morning. Winds 15–20 kt, choppy on the bay. Scattered showers this morning. Scattered showers with isolated thunderstorms late. Storms can spike local seas and gusts fast. Rain around 33%.
     <div class="banner-note">For planning, not navigation. Check the official NWS forecast before you leave the dock.</div>
   </div>
-  <div class="trop t0"><b><a href="https://www.nhc.noaa.gov/gtwo.php?basin=atlc&amp;fdays=7" target="_blank" rel="noopener">Tropics</a></b> quiet. No Atlantic development expected in the next 7 days. NHC outlook, 700 PM EST Mon Nov 30 2026.</div>
+  <div class="trop t0"><b><a href="https://www.nhc.noaa.gov/gtwo.php?basin=atlc&amp;fdays=7" target="_blank" rel="noopener">Tropics</a></b>: out of season. The Atlantic hurricane season runs June 1 through November 30, and NHC's routine outlooks resume May 15.</div>
   <div class="redtide rt1"><b><a href="https://gis.myfwc.com/redtidecurrentstatus/" target="_blank" rel="noopener">Red tide:</a></b> trace near Nokomis Beach. K. brevis above background at 8 of 35 local FWC samples (through Dec 10 2026). Patchy water color and light respiratory irritation possible.</div>
 
   <div class="today">
@@ -267,7 +270,7 @@
     </div>
     <div class="desc">South winds 15 to 20 knots with gusts up to 25 knots. Bay and inland waters choppy. Scattered showers this morning. Scattered showers with isolated thunderstorms late. Boca Grande Pass / Gulf side (GMZ856): seas around 4 feet, occasionally to 5 feet, 5 s period. Gulf model: 4 ft at 5 s, steady today. Tides: High 1:36 AM, Low 10:22 AM. Best bite 6:39 AM–8:39 AM (fair).</div>
   </div>
-  <div class="nowstrip"><span class="now-lbl">Right now</span><span class="now-val">Wind SSE 9 kt, gusting 16 &middot; Air 83&deg;F &middot; Water 74&deg;F &middot; Mostly Cloudy</span><span class="now-src">Fort Myers station &amp; Punta Gorda airport (nearest live obs), 2:12 PM</span></div>
+  <div class="nowstrip"><span class="now-lbl">Right now</span><span class="now-val">Wind S 11 kt, gusting 23 &middot; Air 83&deg;F &middot; Water 74&deg;F &middot; Cloudy</span><span class="now-src">Fort Myers station &amp; Punta Gorda airport (nearest live obs), 2:18 PM</span></div>
   <div class="card wt-card"><h3>Wind &amp; gusts today<span class="wt-legend"><span class="wt-lw">sustained</span><span class="wt-lg">gust</span></span></h3><svg viewBox="0 0 720 132" class="wt-svg" role="img" aria-label="Hourly wind and gusts today. Wind 12–18 kt today, gusts to 26 kt around 2 PM. No window today. Small Craft Advisory in effect through daylight."><rect x="98.8" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="137.9" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="177.1" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="216.3" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="255.5" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="294.6" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="333.8" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="373.0" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="412.2" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="451.4" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="490.5" y="14" width="39.2" height="94" class="wt-b-night"/><rect x="529.7" y="14" width="39.2" height="94" class="wt-b-night"/><rect x="568.9" y="14" width="39.2" height="94" class="wt-b-night"/><rect x="608.1" y="14" width="39.2" height="94" class="wt-b-night"/><rect x="647.2" y="14" width="39.2" height="94" class="wt-b-night"/><rect x="686.4" y="14" width="19.6" height="94" class="wt-b-night"/><polyline points="118.4,57.9 157.5,54.7 196.7,51.6 235.9,48.5 275.1,35.9 314.2,32.8 353.4,29.7 392.6,26.5 431.8,29.7 470.9,35.9 510.1,35.9 549.3,42.2 588.5,51.6 627.6,51.6 666.8,57.9 706.0,57.9" class="wt-gust"/><polyline points="118.4,67.3 157.5,67.3 196.7,64.1 235.9,64.1 275.1,57.9 314.2,51.6 353.4,54.7 392.6,54.7 431.8,54.7 470.9,61.0 510.1,61.0 549.3,64.1 588.5,67.3 627.6,67.3 666.8,67.3 706.0,70.4" class="wt-wind"/><line x1="40.0" y1="39.1" x2="706.0" y2="39.1" class="wt-thr"/><text x="706.0" y="36.1" text-anchor="end" class="wt-thrlab">22 kt</text><circle cx="392.6" cy="26.5" r="3.5" class="wt-pk"/><text x="392.6" y="19.5" text-anchor="middle" class="wt-pklab">26</text><text x="79.2" y="125" text-anchor="middle" class="wt-x">6a</text><text x="196.7" y="125" text-anchor="middle" class="wt-x">9a</text><text x="314.2" y="125" text-anchor="middle" class="wt-x">12p</text><text x="431.8" y="125" text-anchor="middle" class="wt-x">3p</text><text x="549.3" y="125" text-anchor="middle" class="wt-x">6p</text><text x="666.8" y="125" text-anchor="middle" class="wt-x">9p</text><text x="6" y="18" class="wt-y">30</text><text x="6" y="108" class="wt-y">0</text></svg><div class="wt-sum">Wind 12–18 kt today, gusts to 26 kt around 2 PM.</div><div class="wt-best">No window today. Small Craft Advisory in effect through daylight.</div><div class="wt-key"><span><i class="wt-sw wt-k-good"></i>go</span><span><i class="wt-sw wt-k-marg"></i>marginal</span><span><i class="wt-sw wt-k-poor"></i>don't go</span><span><i class="wt-sw wt-k-night"></i>dark</span></div></div>
 
   <div class="grid">
@@ -282,8 +285,8 @@
       <div class="radarctl"><button type="button" class="radarbtn" id="radarbtn"
         aria-label="Pause radar animation">Pause</button></div>
       <div class="note">NEXRAD composite (NWS via Iowa State Mesonet), last 50 minutes,
-        animated. Refreshes every 5 minutes. Basemap &copy; OpenStreetMap contributors
-        &copy; CARTO. <a href="https://radar.weather.gov/station/ktbw/standard">Full KTBW view</a>.</div>
+        animated. Refreshes every 5 minutes. Basemap tiles &copy; Esri and its data
+        providers (World Street Map, Dark Gray Canvas). <a href="https://radar.weather.gov/station/ktbw/standard">Full KTBW view</a>.</div>
     </div><div class="card">
       <h3>Tonight<span class="wxchip"><span class="temp">L 70&deg;</span></span></h3>
       <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(0 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
@@ -401,6 +404,96 @@
     confirm the latest official NWS forecast before leaving the dock.</p>
   </footer>
 </div>
+<script>
+/*MF-BEGIN*/
+const MF = (() => {
+  // Eastern wall-clock for a Date, whatever zone the viewer is in. The page is
+  // about one place, so its "now" markers and "today" are Eastern.
+  const ET = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23",
+    year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+  function etParts(d) {
+    const p = {};
+    for (const x of ET.formatToParts(d)) p[x.type] = x.value;
+    return { iso: p.year + "-" + p.month + "-" + p.day, hf: (+p.hour % 24) + (+p.minute) / 60 };
+  }
+  function etClock(d) {
+    return new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York",
+      hour: "numeric", minute: "2-digit" }).format(d);
+  }
+
+  // "Feels" temperature (F) worth showing next to the air temperature, or null.
+  // Heat index comes from NWS. Wind chill comes from NWS when it reports one,
+  // otherwise from the NWS formula, which only applies at 50 F or colder with
+  // more than 3 mph of wind. Shown only when it differs by 3 degrees or more.
+  function feelsLike(airF, windKt, heatC, chillC) {
+    const c2f = c => c * 9 / 5 + 32;
+    if (heatC != null) {
+      const hf = Math.round(c2f(heatC));
+      return (airF == null || hf >= airF + 3) ? hf : null;
+    }
+    let cf = null;
+    if (chillC != null) cf = c2f(chillC);
+    else if (airF != null && airF <= 50 && windKt != null) {
+      const mph = windKt * 1.15078;
+      if (mph > 3) cf = 35.74 + 0.6215 * airF - 35.75 * Math.pow(mph, 0.16) + 0.4275 * airF * Math.pow(mph, 0.16);
+    }
+    if (cf == null) return null;
+    cf = Math.round(cf);
+    return (airF == null || cf <= airF - 3) ? cf : null;
+  }
+
+  // The live ribbon: {msg, cls}. Radar over the water wins, then the airport
+  // observation, then live gusts. Thunder is the red level; rain and showers
+  // are amber. A gust is only "above the forecast" when it beats the gust the
+  // forecast called for (fcstGust, baked at build time); a strong gust the
+  // forecast already promised is not news.
+  function ribbonFor(o) {
+    const none = { msg: "", cls: "" };
+    if (o.suppress) return none;               // an official storm warning already covers it
+    const radar = o.radar || {}, cond = o.cond || "", gust = o.gust || 0, fc = o.fcstGust || 0;
+    if (radar.sev === 2) return { cls: "lv-hi",
+      msg: "Storm core over " + radar.where + " on radar right now. The forecast below was issued earlier." };
+    if (radar.sev === 1) return { cls: "lv-mid",
+      msg: "Heavy showers over " + radar.where + " on radar right now." };
+    if (/thunder|tstm|squall|\bstorm/i.test(cond)) return { cls: "lv-hi",
+      msg: cond + " at Punta Gorda right now. The forecast below was issued earlier." };
+    if (/\brain|shower|drizzle/i.test(cond)) return { cls: "lv-mid",
+      msg: cond + " at Punta Gorda right now." };
+    if (gust >= 22) {
+      if (fc > 0 && gust > fc) return { cls: "lv-mid",
+        msg: "Wind gusting " + gust + " kt right now, above the forecast's " + fc + " kt. Check before running the pass." };
+      if (!(fc > 0)) return { cls: "lv-mid",
+        msg: "Wind gusting " + gust + " kt right now. Check before running the pass." };
+    }
+    return none;
+  }
+
+  // Is the page showing an old forecast? bakedIso is the issuance this page
+  // was built from; latestIso is the newest issuance NWS lists (null when the
+  // lookup failed). Age alone is a bad test: NWS gaps run to 13 hours
+  // overnight. So the test is "NWS has a newer one and the page has had 45
+  // minutes to pick it up". With NWS unreachable, only a page more than 18
+  // hours old is flagged.
+  function staleCheck(bakedIso, latestIso, nowMs) {
+    const baked = Date.parse(bakedIso);
+    if (!isFinite(baked)) return { msg: "" };
+    const latest = latestIso ? Date.parse(latestIso) : NaN;
+    if (isFinite(latest)) {
+      if (latest - baked > 60000 && nowMs - latest > 45 * 60000)
+        return { msg: "NWS issued a newer forecast at " + etClock(new Date(latest)) +
+          ". This page still shows the " + etClock(new Date(baked)) +
+          " one. Check the official NWS forecast." };
+      return { msg: "" };
+    }
+    const hours = Math.floor((nowMs - baked) / 3600000);
+    if (hours >= 18) return { msg: "This forecast is " + hours +
+      " hours old and may be out of date. Check the official NWS forecast." };
+    return { msg: "" };
+  }
+  return { etParts, etClock, feelsLike, ribbonFor, staleCheck };
+})();
+/*MF-END*/
+</script>
 <script>
 (() => {
   const strip = document.querySelector(".nowstrip");
@@ -631,11 +724,11 @@
     }
     if (m && m.properties) {
       const hi = m.properties.heatIndex && m.properties.heatIndex.value;
-      if (hi != null) {
-        const hf = Math.round(hi * 9 / 5 + 32);
-        const at = (a && a.data && a.data[0] && a.data[0].v) ? Math.round(parseFloat(a.data[0].v)) : null;
-        if (at == null || hf >= at + 3) bits.push("Feels " + hf + "\u00B0F");
-      }
+      const wc = m.properties.windChill && m.properties.windChill.value;
+      const at = (a && a.data && a.data[0] && a.data[0].v) ? Math.round(parseFloat(a.data[0].v)) : null;
+      const wk = (w && w.data && w.data[0] && w.data[0].s) ? parseFloat(w.data[0].s) : null;
+      const feels = MF.feelsLike(at, wk, hi, wc);
+      if (feels != null) bits.push("Feels " + feels + "\u00B0F");
       const vis = m.properties.visibility && m.properties.visibility.value;
       if (vis != null) {
         const mi = vis / 1609.34;
@@ -662,22 +755,10 @@
   // which was issued hours earlier.
   function renderAlert(radar, cond, gust, suppress) {
     if (!banner) return;
-    let msg = "", cls = "";
-    if (!suppress) {                              // an official storm warning already covers it
-      if (radar && radar.sev === 2) {
-        msg = "Storm core over " + radar.where + " on radar right now. The window below was issued earlier today.";
-        cls = "lv-hi";
-      } else if (radar && radar.sev === 1) {
-        msg = "Heavy showers over " + radar.where + " on radar right now.";
-        cls = "lv-mid";
-      } else if (/thunder|\bstorm|squall|\brain|shower/i.test(cond)) {
-        msg = cond + " at Punta Gorda right now. The window below was issued earlier today.";
-        cls = "lv-hi";
-      } else if (gust >= 22) {
-        msg = "Wind gusting " + gust + " kt right now, stronger than the forecast. Check before running the pass.";
-        cls = "lv-mid";
-      }
-    }
+    // Forecast gust for today, baked at build time on the banner.
+    const fcstGust = parseFloat(banner.dataset.fcstGust || "0") || 0;
+    const r = MF.ribbonFor({ radar: radar, cond: cond, gust: gust, fcstGust: fcstGust, suppress: suppress });
+    const msg = r.msg, cls = r.cls;
     // #liveAlert is baked into the page as an empty live region (role=status)
     // and stays in the DOM; filling it is what gets it announced. Write only
     // on change so the same ribbon is not re-read every refresh.
@@ -703,6 +784,26 @@
     try { a2m = await sampleA2m(); } catch (e) {}   // MRMS surface-precip gate
     radar = gateRadar(radar, a2m);                  // suppress virga / clear-air false fires
     renderAlert(radar, obs.cond, obs.gust, nws.hasStormWarning);
+    try { await renderStale(); } catch (e) {}
+  }
+
+  // Backup for a stalled build: compare the issuance baked into this page
+  // with the newest one NWS lists. The n8n trigger is what keeps the page
+  // current; this only speaks up on the day that fails. #staleNote is a baked
+  // live region, written only on change.
+  async function renderStale() {
+    const el = document.getElementById("staleNote");
+    const iss = document.querySelector(".issued");
+    if (!el || !iss || !iss.dataset.issued) return;
+    let latest = null;
+    try {
+      const r = await fetch("https://api.weather.gov/products/types/CWF/locations/TBW");
+      if (r.ok) { const g = (await r.json())["@graph"] || []; if (g[0]) latest = g[0].issuanceTime; }
+    } catch (e) {}
+    const s = MF.staleCheck(iss.dataset.issued, latest, Date.now());
+    const text = s.msg ? "\u26A0 " + s.msg : "";
+    if (el.textContent !== text) el.textContent = text;
+    el.className = s.msg ? "livealert lv-mid" : "";
   }
   refresh();
   setInterval(refresh, 300000);
@@ -804,8 +905,7 @@
   function place() {
     const svg = document.querySelector(".wt-svg");
     if (!svg) return;
-    const now = new Date();
-    const hf = now.getHours() + now.getMinutes() / 60;
+    const hf = MF.etParts(new Date()).hf;       // Eastern, not the viewer's clock
     let line = svg.querySelector(".wt-now"), lab = svg.querySelector(".wt-nowlab");
     if (hf < H0 || hf > H1) { if (line) line.style.display = "none"; if (lab) lab.style.display = "none"; return; }
     const x = X0 + (hf - H0) / (H1 - H0) * (X1 - X0);
@@ -822,15 +922,11 @@
 (() => {
   const NS = "http://www.w3.org/2000/svg";
   const X0 = 4, X1 = 236, Y0 = 6, Y1 = 52;
-  function iso(d) {
-    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
-      "-" + String(d.getDate()).padStart(2, "0");
-  }
   function place() {
-    const now = new Date();
-    const svg = document.querySelector('.tc-svg[data-day="' + iso(now) + '"]');
+    const et = MF.etParts(new Date());          // Eastern day and hour, not the viewer's
+    const svg = document.querySelector('.tc-svg[data-day="' + et.iso + '"]');
     if (!svg) return;
-    const hf = now.getHours() + now.getMinutes() / 60;
+    const hf = et.hf;
     const x = X0 + hf / 24 * (X1 - X0);
     let line = svg.querySelector(".tc-now");
     if (!line) { line = document.createElementNS(NS, "line"); line.setAttribute("class", "tc-now"); svg.appendChild(line); }
