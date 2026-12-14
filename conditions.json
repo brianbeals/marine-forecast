@@ -1,21 +1,68 @@
 {
-  "issued": "126 PM EST Mon Dec 14 2026",
-  "generated_utc": "2026-12-14T19:35:29Z",
+  "issued": "305 PM EST Mon Dec 14 2026",
+  "generated_utc": "2026-12-14T20:37:17Z",
   "zone": "GMZ836",
   "verdict": "no-go",
-  "summary": "No go. Small Craft Advisory in effect through Wednesday morning. Winds 15\u201320 kt, choppy on the bay. Scattered showers this morning. Scattered showers with isolated thunderstorms late. Storms can spike local seas and gusts fast. Rain around 33%.",
+  "summary": "No go. Small Craft Advisory in effect through Wednesday morning. Winds 20\u201325 kt, rough on the bay. Scattered showers this evening. Scattered thunderstorms. Widespread showers after midnight. Storms can spike local seas and gusts fast. Rain around 93%.",
   "wind": {
     "dir": "S",
-    "speed": "15\u201320 kt"
+    "speed": "20\u201325 kt"
   },
-  "water": "Choppy",
-  "storms": "Isolated storms",
-  "showers": "Scattered showers",
+  "water": "Rough",
+  "storms": "Scattered storms",
+  "showers": "Widespread showers",
   "advisories": [
     "Small Craft Advisory in effect through Wednesday morning"
   ],
-  "rain_pct": 33,
-  "gulf_seas": "Around 4 feet, occasionally to 5 feet",
+  "rain_pct": 93,
+  "gulf_seas": "5 to 6 feet, occasionally to 8 feet",
+  "pass_current": {
+    "station": "ACT8316",
+    "name": "Boca Grande Pass, Charlotte Harbor",
+    "events": [
+      {
+        "time": "2026-12-14T01:10",
+        "type": "flood",
+        "kt": 1.4
+      },
+      {
+        "time": "2026-12-14T04:06",
+        "type": "slack",
+        "kt": 0.0
+      },
+      {
+        "time": "2026-12-14T08:15",
+        "type": "ebb",
+        "kt": 2.2
+      },
+      {
+        "time": "2026-12-14T11:58",
+        "type": "slack",
+        "kt": 0.0
+      },
+      {
+        "time": "2026-12-14T15:05",
+        "type": "flood",
+        "kt": 2.4
+      },
+      {
+        "time": "2026-12-14T19:31",
+        "type": "slack",
+        "kt": 0.0
+      },
+      {
+        "time": "2026-12-14T21:40",
+        "type": "ebb",
+        "kt": 0.4
+      },
+      {
+        "time": "2026-12-14T23:21",
+        "type": "slack",
+        "kt": 0.0
+      }
+    ],
+    "wind_against_tide": null
+  },
   "source": "NWS Tampa Bay, Coastal Waters Forecast (CWFTBW)",
   "url": "https://weather.brianbeals.com/"
 }
