@@ -22,7 +22,10 @@
   :root{color-scheme:light dark;
     --navy:#1E3A5F;--accent:#2E86C1;--card:#D6EAF8;--bg:#F4F6F9;--ink:#1A1A2A;
     --win:#1E8449;--risk:#C0392B;--caution:#D4AC0D;--line:#cfe0ee;--calm:#2E86C1;
-    --paper:#ffffff;--head:#1E3A5F;--note:#43606f;--muted:#5a7180;--faint:#8a97a3;}
+    --paper:#ffffff;--head:#1E3A5F;--note:#43606f;--muted:#5a7180;--faint:#5E6C78;
+    --link:#1F618D;--caution-ink:#7D6608;--risk-ink:#C0392B;--gust-ink:#A84E00;}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0}
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     color:var(--ink);background:var(--bg);padding:22px;font-size:15px}
@@ -30,13 +33,17 @@
   header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px;
     border-bottom:3px solid var(--navy);padding-bottom:12px}
   h1{margin:0;font-size:1.55rem;letter-spacing:.2px;color:var(--head)}
-  .sub{color:var(--accent);font-weight:600;font-size:.95rem;margin-top:2px}
+  .sub{color:var(--link);font-weight:600;font-size:.95rem;margin-top:2px}
   .issued{font-size:.8rem;color:var(--muted);text-align:right}
   .hdr-right{display:flex;align-items:center;gap:12px}
   .bbmark{flex:0 0 auto}
   .banner{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--win);
     border-radius:8px;padding:12px 16px;margin:14px 0 18px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-  .banner b{color:var(--win)}
+  .banner b{color:var(--head)}
+  .banner.v1{border-left-color:var(--caution)}
+  .banner.v2,.banner.v3{border-left-color:var(--risk)}
+  .banner-note{margin-top:6px;font-size:.82rem;color:var(--note)}
+  #liveAlert:empty{display:none}
   .livealert{padding:11px 15px;border-radius:8px;margin:14px 0 12px;font-size:.9rem;
     font-weight:600;line-height:1.45;border:1px solid;border-left-width:5px}
   .livealert.lv-hi{background:#FDEDEC;border-color:#E6B0AA;border-left-color:var(--risk);color:#922B21}
@@ -69,7 +76,7 @@
   .redtide a{color:inherit;text-decoration:underline;text-underline-offset:2px}
   .wt-card h3{display:flex;align-items:center}
   .wt-legend{margin-left:auto;font-size:.72rem;font-weight:700}
-  .wt-lw{color:#2E86C1} .wt-lg{color:#E67E22;margin-left:10px}
+  .wt-lw{color:var(--link)} .wt-lg{color:var(--gust-ink);margin-left:10px}
   .wt-svg{width:100%;height:auto;display:block;margin-top:6px;overflow:visible}
   .wt-gust{fill:none;stroke:#E67E22;stroke-width:2;stroke-linejoin:round}
   .wt-wind{fill:none;stroke:#2E86C1;stroke-width:2;stroke-linejoin:round}
@@ -83,12 +90,14 @@
   .wt-b-good{fill:rgba(39,174,96,.15)}
   .wt-b-marg{fill:rgba(224,168,50,.17)}
   .wt-b-poor{fill:rgba(224,70,55,.15)}
+  .wt-b-night{fill:rgba(110,125,140,.20)}
   .wt-key{display:flex;gap:16px;font-size:.72rem;color:var(--note);margin-top:8px}
   .wt-key span{display:inline-flex;align-items:center;gap:5px}
   .wt-sw{width:12px;height:12px;border-radius:3px;display:inline-block}
   .wt-k-good{background:rgba(39,174,96,.55)}
   .wt-k-marg{background:rgba(224,168,50,.6)}
   .wt-k-poor{background:rgba(224,70,55,.55)}
+  .wt-k-night{background:rgba(110,125,140,.55)}
   .wt-now{stroke:var(--head);stroke-width:1.5;stroke-dasharray:3 2;opacity:.75}
   .wt-nowlab{fill:var(--head);font-size:10px;font-weight:700}
   .compass{width:78px;height:78px;flex:0 0 auto}
@@ -115,22 +124,27 @@
   .radar-card .radarstamp{position:absolute;right:6px;bottom:6px;z-index:4;
     font-size:.68rem;font-weight:700;color:#fff;background:rgba(15,24,34,.62);
     padding:2px 8px;border-radius:10px;letter-spacing:.3px}
-  .radar-card .wxchip .temp{color:var(--risk)}
-  .radar-card .note a{color:var(--accent);font-weight:600;text-decoration:none}
+  .radar-card .wxchip .temp{color:var(--risk-ink)}
+  .radar-card .note a{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  .radarctl{display:flex}
+  .radarbtn{font:inherit;font-size:.78rem;font-weight:700;color:var(--head);background:var(--paper);
+    border:1px solid var(--muted);border-radius:6px;padding:4px 12px;min-height:28px;cursor:pointer}
+  .radarbtn:hover{background:var(--bg)}
   .mini{width:52px;height:52px;flex:0 0 auto}
   .wind{font-size:1.1rem;font-weight:700;line-height:1.15}
   .wind small{display:block;font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.4px}
   .badges{display:flex;flex-wrap:wrap;gap:6px}
   .badge{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:20px;color:#fff;white-space:nowrap}
-  .b-calm{background:var(--accent)} .b-good{background:var(--win)}
-  .b-mod{background:var(--caution)} .b-rough{background:var(--risk)}
-  .b-storm-lo{background:#8aa0ad} .b-storm-md{background:var(--caution)} .b-storm-hi{background:var(--risk)}
+  .b-calm{background:#1F618D} .b-good{background:var(--win)}
+  .b-mod{background:var(--caution);color:#1A1A2A} .b-rough{background:var(--risk)}
+  .b-storm-lo{background:#8aa0ad;color:#1A1A2A} .b-storm-md{background:var(--caution);color:#1A1A2A}
+  .b-storm-hi{background:var(--risk)} .b-shower{background:#D6EAF8;color:#1E3A5F}
   .note{font-size:.82rem;color:var(--note);line-height:1.4;border-top:1px dashed var(--line);padding-top:8px}
   footer{margin-top:22px;font-size:.76rem;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:12px}
   .byline{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--head);margin-bottom:6px}
   .built{margin-bottom:8px;font-size:.76rem;color:var(--muted)}
   .sitelinks{margin-bottom:8px;font-size:.8rem}
-  .sitelinks a{color:var(--accent);font-weight:600;text-decoration:none}
+  .sitelinks a{color:var(--link);font-weight:600;text-decoration:none}
   .sitelinks a:hover{text-decoration:underline}
   .legend{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0;font-size:.78rem;color:var(--note)}
   .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -143,15 +157,15 @@
     box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px;
     transition:transform .12s,box-shadow .12s}
   .tcard:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.10)}
-  .tcard-h{font-size:.86rem;text-transform:uppercase;letter-spacing:.6px;color:var(--head);font-weight:700}
+  .tcard-h{margin:0;font-size:.86rem;text-transform:uppercase;letter-spacing:.6px;color:var(--head);font-weight:700}
   .tides{display:flex;flex-wrap:wrap;gap:8px;font-size:.82rem}
   .tide-ev{white-space:nowrap}
-  .tide-h{color:var(--accent)} .tide-l{color:#8a6d3b}
+  .tide-h{color:var(--link)} .tide-l{color:#8a6d3b}
   .sun{font-size:.78rem;color:var(--muted)}
   .fish{display:flex;align-items:center;gap:8px;border-top:1px dashed var(--line);padding-top:8px}
   .frate{font-size:1rem;line-height:1}
   .flabel{font-size:.82rem;font-weight:700}
-  .fish.r1 .flabel{color:#8aa0ad} .fish.r2 .flabel{color:var(--caution)}
+  .fish.r1 .flabel{color:var(--muted)} .fish.r2 .flabel{color:var(--caution-ink)}
   .fish.r3 .flabel{color:var(--win)} .fish.r4 .flabel{color:var(--win)}
   .fwin{font-size:.8rem;color:var(--note)}
   .fwin small{display:block;color:var(--faint);font-size:.72rem;margin-top:1px}
@@ -178,7 +192,7 @@
   .nowstrip{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 16px;
     margin:-8px 0 18px;font-size:.85rem;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;
     box-shadow:0 2px 8px rgba(0,0,0,.06)}
-  .now-lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);
+  .now-lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.8px;color:var(--link);
     font-weight:700}
   .now-val{font-weight:700;color:var(--head)}
   .now-src{font-size:.74rem;color:var(--faint);margin-left:auto}
@@ -190,9 +204,9 @@
 
   @media (prefers-color-scheme: dark){
     :root{--bg:#0F1822;--ink:#E6EDF3;--line:#2A3B4D;--paper:#16202B;
-      --head:#A9C9E8;--note:#9FB4C4;--muted:#8CA3B5;--faint:#7A8FA0}
+      --head:#A9C9E8;--note:#9FB4C4;--muted:#8CA3B5;--faint:#8CA0B0;
+      --link:#6CB4E4;--caution-ink:#E0C060;--risk-ink:#F1948A;--gust-ink:#E67E22}
     .radar-card .radarwrap{background:#0d141c}
-    .banner b{color:#58C88C}
     .fish.r3 .flabel,.fish.r4 .flabel{color:#58C88C}
     .trop.t0{background:#14301E;border-color:#2C5A3C;color:#6FCF95}
     .trop.t1{background:#332B10;border-color:#5A4A1A;color:#E0C060}
@@ -209,6 +223,10 @@
     .nwsalert.nws-adv{background:#332B10;border-color:#5A4A1A;color:#E0C060}
     .tide-l{color:#C9A76B}
   }
+  @media (prefers-reduced-motion: reduce){
+    .card,.tcard{transition:none}
+    .card:hover,.tcard:hover{transform:none}
+  }
 </style>
 </head>
 <body>
@@ -220,13 +238,17 @@
     </div>
     <div class="hdr-right">
       <div class="issued">Issued 126 PM EST Mon Dec 14 2026</div>
-      <svg class="bbmark" viewBox="0 0 32 32" width="44" height="44" aria-label="Brian Beals"><rect width="32" height="32" rx="7" fill="#1E3A5F"/><text x="16" y="16.5" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="-apple-system,system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="-0.04em">BB</text></svg>
+      <svg class="bbmark" viewBox="0 0 32 32" width="44" height="44" role="img" aria-label="Brian Beals"><rect width="32" height="32" rx="7" fill="#1E3A5F"/><text x="16" y="16.5" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="-apple-system,system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="-0.04em">BB</text></svg>
     </div>
   </header>
 
+  <main>
+  <div id="nwsAlerts" role="status"></div>
   <div class="advisory">&#9888; SMALL CRAFT ADVISORY IN EFFECT THROUGH WEDNESDAY MORNING</div>
-  <div class="banner">
-    <b>Monday, December 14, 2026.</b> Marginal boating day. Winds 15–20 kt, choppy on the bay. Scattered showers and storms build through the afternoon and evening and can spike local seas and gusts. Rain around 33%. Run the pass and any Gulf legs before early afternoon.
+  <div id="liveAlert" role="status"></div>
+  <div class="banner v3">
+    <b>Monday, December 14, 2026.</b> No go. Small Craft Advisory in effect through Wednesday morning. Winds 15–20 kt, choppy on the bay. Scattered showers this morning. Scattered showers with isolated thunderstorms late. Storms can spike local seas and gusts fast. Rain around 33%.
+    <div class="banner-note">For planning, not navigation. Check the official NWS forecast before you leave the dock.</div>
   </div>
   <div class="trop t0"><b><a href="https://www.nhc.noaa.gov/gtwo.php?basin=atlc&amp;fdays=7" target="_blank" rel="noopener">Tropics</a></b> quiet. No Atlantic development expected in the next 7 days. NHC outlook, 700 PM EST Mon Nov 30 2026.</div>
   <div class="redtide rt1"><b><a href="https://gis.myfwc.com/redtidecurrentstatus/" target="_blank" rel="noopener">Red tide:</a></b> trace near Nokomis Beach. K. brevis above background at 8 of 35 local FWC samples (through Dec 10 2026). Patchy water color and light respiratory irritation possible.</div>
@@ -234,19 +256,19 @@
   <div class="today">
     <h2>Today &middot; Monday</h2>
     <div class="row">
-      <svg class="compass" viewBox="0 0 100 100" aria-label="Wind"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">N</text><g transform="rotate(0 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#fff"/><rect x="47.5" y="43" width="5" height="32" fill="#fff"/></g></svg>
+      <svg class="compass" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">N</text><g transform="rotate(0 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#fff"/><rect x="47.5" y="43" width="5" height="32" fill="#fff"/></g></svg>
       <div class="metric"><span class="lbl">Wind</span><span class="val">S 15–20 kt</span></div>
       
       <div class="metric"><span class="lbl">Water</span><span class="val"><span class="hero-pill hp-rough">Choppy</span></span></div>
-      <div class="metric"><span class="lbl">Storms</span><span class="val"><span class="hero-pill hp-md">Scattered storms</span></span></div>
+      <div class="metric"><span class="lbl">Storms</span><span class="val"><span class="hero-pill hp-lo">Isolated storms</span></span></div>
       <div class="metric"><span class="lbl">Rain</span><span class="val">33%</span></div>
       <div class="metric"><span class="lbl">Air</span><span class="val hero-air"><span class="temp">83&deg;F</span></span></div>
       <div class="hero-sky"><svg class="wx" viewBox="0 0 32 24" width="100" height="75" aria-hidden="true"><g fill="#C9D7E2"><circle cx="10" cy="10.5" r="4.5"/><circle cx="16.5" cy="8.5" r="5.5"/><circle cx="22.5" cy="11" r="4"/><rect x="9" y="10.5" width="14.5" height="4.5" rx="2.25"/></g><path d="M16.5 13.5 l-3.5 5 h3 l-2 5.5 6.5 -7 h-3 l2.5 -3.5 z" fill="#F5B301"/></svg></div>
     </div>
     <div class="desc">South winds 15 to 20 knots with gusts up to 25 knots. Bay and inland waters choppy. Scattered showers this morning. Scattered showers with isolated thunderstorms late. Boca Grande Pass / Gulf side (GMZ856): seas around 4 feet, occasionally to 5 feet, 5 s period. Gulf model: 4 ft at 5 s, steady today. Tides: High 1:36 AM, Low 10:22 AM. Best bite 6:39 AM–8:39 AM (fair).</div>
   </div>
-  <div class="nowstrip"><span class="now-lbl">Right now</span><span class="now-val">Wind SSE 10 kt, gusting 17 &middot; Air 83&deg;F &middot; Water 74&deg;F &middot; Mostly Cloudy</span><span class="now-src">Fort Myers station &amp; Punta Gorda airport (nearest live obs), 1:54 PM</span></div>
-  <div class="card wt-card"><h3>Wind &amp; gusts today<span class="wt-legend"><span class="wt-lw">sustained</span><span class="wt-lg">gust</span></span></h3><svg viewBox="0 0 720 132" class="wt-svg" role="img" aria-label="Hourly wind and gusts today"><rect x="98.8" y="14" width="39.2" height="94" class="wt-b-marg"/><rect x="137.9" y="14" width="39.2" height="94" class="wt-b-good"/><rect x="177.1" y="14" width="39.2" height="94" class="wt-b-good"/><rect x="216.3" y="14" width="39.2" height="94" class="wt-b-marg"/><rect x="255.5" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="294.6" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="333.8" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="373.0" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="412.2" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="451.4" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="490.5" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="529.7" y="14" width="39.2" height="94" class="wt-b-marg"/><rect x="568.9" y="14" width="39.2" height="94" class="wt-b-marg"/><rect x="608.1" y="14" width="39.2" height="94" class="wt-b-good"/><rect x="647.2" y="14" width="39.2" height="94" class="wt-b-good"/><rect x="686.4" y="14" width="19.6" height="94" class="wt-b-marg"/><polyline points="118.4,57.9 157.5,54.7 196.7,51.6 235.9,48.5 275.1,35.9 314.2,32.8 353.4,29.7 392.6,26.5 431.8,29.7 470.9,35.9 510.1,35.9 549.3,42.2 588.5,51.6 627.6,51.6 666.8,57.9 706.0,57.9" class="wt-gust"/><polyline points="118.4,67.3 157.5,67.3 196.7,64.1 235.9,64.1 275.1,57.9 314.2,51.6 353.4,54.7 392.6,54.7 431.8,54.7 470.9,61.0 510.1,61.0 549.3,64.1 588.5,67.3 627.6,67.3 666.8,67.3 706.0,70.4" class="wt-wind"/><line x1="40.0" y1="39.1" x2="706.0" y2="39.1" class="wt-thr"/><text x="706.0" y="36.1" text-anchor="end" class="wt-thrlab">22 kt</text><circle cx="392.6" cy="26.5" r="3.5" class="wt-pk"/><text x="392.6" y="19.5" text-anchor="middle" class="wt-pklab">26</text><text x="79.2" y="125" text-anchor="middle" class="wt-x">6a</text><text x="196.7" y="125" text-anchor="middle" class="wt-x">9a</text><text x="314.2" y="125" text-anchor="middle" class="wt-x">12p</text><text x="431.8" y="125" text-anchor="middle" class="wt-x">3p</text><text x="549.3" y="125" text-anchor="middle" class="wt-x">6p</text><text x="666.8" y="125" text-anchor="middle" class="wt-x">9p</text><text x="6" y="18" class="wt-y">30</text><text x="6" y="108" class="wt-y">0</text></svg><div class="wt-sum">Wind 12–18 kt today, gusts to 26 kt around 2 PM.</div><div class="wt-best">Best window: 8 AM–10 AM. Lightest gusts and lowest rain.</div><div class="wt-key"><span><i class="wt-sw wt-k-good"></i>go</span><span><i class="wt-sw wt-k-marg"></i>marginal</span><span><i class="wt-sw wt-k-poor"></i>don't go</span></div></div>
+  <div class="nowstrip"><span class="now-lbl">Right now</span><span class="now-val">Wind SSE 9 kt, gusting 16 &middot; Air 83&deg;F &middot; Water 74&deg;F &middot; Mostly Cloudy</span><span class="now-src">Fort Myers station &amp; Punta Gorda airport (nearest live obs), 2:12 PM</span></div>
+  <div class="card wt-card"><h3>Wind &amp; gusts today<span class="wt-legend"><span class="wt-lw">sustained</span><span class="wt-lg">gust</span></span></h3><svg viewBox="0 0 720 132" class="wt-svg" role="img" aria-label="Hourly wind and gusts today. Wind 12–18 kt today, gusts to 26 kt around 2 PM. No window today. Small Craft Advisory in effect through daylight."><rect x="98.8" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="137.9" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="177.1" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="216.3" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="255.5" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="294.6" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="333.8" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="373.0" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="412.2" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="451.4" y="14" width="39.2" height="94" class="wt-b-poor"/><rect x="490.5" y="14" width="39.2" height="94" class="wt-b-night"/><rect x="529.7" y="14" width="39.2" height="94" class="wt-b-night"/><rect x="568.9" y="14" width="39.2" height="94" class="wt-b-night"/><rect x="608.1" y="14" width="39.2" height="94" class="wt-b-night"/><rect x="647.2" y="14" width="39.2" height="94" class="wt-b-night"/><rect x="686.4" y="14" width="19.6" height="94" class="wt-b-night"/><polyline points="118.4,57.9 157.5,54.7 196.7,51.6 235.9,48.5 275.1,35.9 314.2,32.8 353.4,29.7 392.6,26.5 431.8,29.7 470.9,35.9 510.1,35.9 549.3,42.2 588.5,51.6 627.6,51.6 666.8,57.9 706.0,57.9" class="wt-gust"/><polyline points="118.4,67.3 157.5,67.3 196.7,64.1 235.9,64.1 275.1,57.9 314.2,51.6 353.4,54.7 392.6,54.7 431.8,54.7 470.9,61.0 510.1,61.0 549.3,64.1 588.5,67.3 627.6,67.3 666.8,67.3 706.0,70.4" class="wt-wind"/><line x1="40.0" y1="39.1" x2="706.0" y2="39.1" class="wt-thr"/><text x="706.0" y="36.1" text-anchor="end" class="wt-thrlab">22 kt</text><circle cx="392.6" cy="26.5" r="3.5" class="wt-pk"/><text x="392.6" y="19.5" text-anchor="middle" class="wt-pklab">26</text><text x="79.2" y="125" text-anchor="middle" class="wt-x">6a</text><text x="196.7" y="125" text-anchor="middle" class="wt-x">9a</text><text x="314.2" y="125" text-anchor="middle" class="wt-x">12p</text><text x="431.8" y="125" text-anchor="middle" class="wt-x">3p</text><text x="549.3" y="125" text-anchor="middle" class="wt-x">6p</text><text x="666.8" y="125" text-anchor="middle" class="wt-x">9p</text><text x="6" y="18" class="wt-y">30</text><text x="6" y="108" class="wt-y">0</text></svg><div class="wt-sum">Wind 12–18 kt today, gusts to 26 kt around 2 PM.</div><div class="wt-best">No window today. Small Craft Advisory in effect through daylight.</div><div class="wt-key"><span><i class="wt-sw wt-k-good"></i>go</span><span><i class="wt-sw wt-k-marg"></i>marginal</span><span><i class="wt-sw wt-k-poor"></i>don't go</span><span><i class="wt-sw wt-k-night"></i>dark</span></div></div>
 
   <div class="grid">
     <div class="card radar-card">
@@ -257,98 +279,101 @@
         <span class="homedot" title="Punta Gorda"></span>
         <span class="radarstamp" id="radarstamp">&hellip;</span>
       </div>
+      <div class="radarctl"><button type="button" class="radarbtn" id="radarbtn"
+        aria-label="Pause radar animation">Pause</button></div>
       <div class="note">NEXRAD composite (NWS via Iowa State Mesonet), last 50 minutes,
         animated. Refreshes every 5 minutes. Basemap &copy; OpenStreetMap contributors
         &copy; CARTO. <a href="https://radar.weather.gov/station/ktbw/standard">Full KTBW view</a>.</div>
     </div><div class="card">
       <h3>Tonight<span class="wxchip"><span class="temp">L 70&deg;</span></span></h3>
-      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-label="Wind"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(0 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
+      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(0 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
         <div class="wind">S 15–20 kt</div><svg class="wx" viewBox="0 0 32 24" width="64" height="48" aria-hidden="true"><g fill="#C9D7E2"><circle cx="10" cy="10.5" r="4.5"/><circle cx="16.5" cy="8.5" r="5.5"/><circle cx="22.5" cy="11" r="4"/><rect x="9" y="10.5" width="14.5" height="4.5" rx="2.25"/></g><path d="M16.5 13.5 l-3.5 5 h3 l-2 5.5 6.5 -7 h-3 l2.5 -3.5 z" fill="#F5B301"/></svg></div>
       <div class="badges"><span class="badge b-rough">Choppy</span><span class="badge b-storm-md">Scattered storms</span></div><div class="pop">Rain 93%</div>
       <div class="note">South winds 15 to 20 knots with gusts up to 25 knots. Bay and inland waters choppy. Scattered showers with isolated thunderstorms in the evening, then showers and scattered thunderstorms after midnight.</div>
     </div><div class="card">
       <h3>Tuesday<span class="wxchip"><span class="temp">H 72&deg;</span></span></h3>
-      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-label="Wind"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(90 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
+      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(90 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
         <div class="wind">W 15–20 kt</div><svg class="wx" viewBox="0 0 32 24" width="64" height="48" aria-hidden="true"><g fill="#C9D7E2"><circle cx="10" cy="10.5" r="4.5"/><circle cx="16.5" cy="8.5" r="5.5"/><circle cx="22.5" cy="11" r="4"/><rect x="9" y="10.5" width="14.5" height="4.5" rx="2.25"/></g><path d="M16.5 13.5 l-3.5 5 h3 l-2 5.5 6.5 -7 h-3 l2.5 -3.5 z" fill="#F5B301"/></svg></div>
       <div class="badges"><span class="badge b-rough">Choppy</span><span class="badge b-storm-md">Scattered storms</span></div><div class="pop">Rain 95%</div>
       <div class="note">West winds 15 to 20 knots, diminishing to 10 to 15 knots in the afternoon. Bay and inland waters choppy. Scattered thunderstorms in the morning. Showers.</div>
     </div><div class="card">
       <h3>Tuesday Night<span class="wxchip"><span class="temp">L 50&deg;</span></span></h3>
-      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-label="Wind"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(135 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
+      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(135 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
         <div class="wind">NW 10–15 kt<small>&rarr; N</small></div><svg class="wx" viewBox="0 0 32 24" width="64" height="48" aria-hidden="true"><g fill="#C9D7E2"><circle cx="10" cy="10.5" r="4.5"/><circle cx="16.5" cy="8.5" r="5.5"/><circle cx="22.5" cy="11" r="4"/><rect x="9" y="10.5" width="14.5" height="4.5" rx="2.25"/></g><g stroke="#2E86C1" stroke-width="2" stroke-linecap="round"><line x1="12" y1="17.5" x2="10.5" y2="21.5"/><line x1="16.5" y1="18" x2="15" y2="22"/><line x1="21" y1="17.5" x2="19.5" y2="21.5"/></g></svg></div>
-      <div class="badges"><span class="badge b-rough">Rough</span><span class="badge b-storm-md">Storms possible</span></div><div class="pop">Rain 76% &middot; before 2 AM</div>
+      <div class="badges"><span class="badge b-rough">Rough</span><span class="badge b-shower">Showers</span></div><div class="pop">Rain 76% &middot; before 2 AM</div>
       <div class="note">Northwest winds 10 to 15 knots, becoming north 20 to 25 knots after midnight. Bay and inland waters rough. Showers, mainly in the evening.</div>
     </div><div class="card">
       <h3>Wednesday<span class="wxchip"><span class="temp">H 59&deg;</span></span></h3>
-      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-label="Wind"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(180 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
+      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(180 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
         <div class="wind">N 20–25 kt<small>&rarr; NE</small></div><svg class="wx" viewBox="0 0 32 24" width="64" height="48" aria-hidden="true"><circle cx="9" cy="6.5" r="5.5" fill="#E8A93B"/><g fill="#C9D7E2"><circle cx="10" cy="10.5" r="4.5"/><circle cx="16.5" cy="8.5" r="5.5"/><circle cx="22.5" cy="11" r="4"/><rect x="9" y="10.5" width="14.5" height="4.5" rx="2.25"/></g></svg></div>
       <div class="badges"><span class="badge b-rough">Rough</span></div><div class="pop">Rain 0%</div>
       <div class="note">North winds 20 to 25 knots, becoming northeast 10 to 15 knots in the afternoon. Bay and inland waters rough.</div>
     </div><div class="card">
       <h3>Wednesday Night<span class="wxchip"><span class="temp">L 48&deg;</span></span></h3>
-      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-label="Wind"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(225 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
+      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(225 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
         <div class="wind">NE 10–15 kt</div><svg class="wx" viewBox="0 0 32 24" width="64" height="48" aria-hidden="true"><g transform="translate(-2,-1.5)"><path d="M14 4 a6.5 6.5 0 1 0 3 11 a5.5 5.5 0 0 1 -3 -11 z" fill="#A8BDD0"/></g><g fill="#C9D7E2"><circle cx="10" cy="10.5" r="4.5"/><circle cx="16.5" cy="8.5" r="5.5"/><circle cx="22.5" cy="11" r="4"/><rect x="9" y="10.5" width="14.5" height="4.5" rx="2.25"/></g></svg></div>
       <div class="badges"><span class="badge b-mod">Moderate chop</span></div><div class="pop">Rain 0%</div>
       <div class="note">Northeast winds 10 to 15 knots. Bay and inland waters a moderate chop.</div>
     </div><div class="card">
       <h3>Thursday<span class="wxchip"><span class="temp">H 64&deg;</span></span></h3>
-      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-label="Wind"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(225 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
+      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(225 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
         <div class="wind">NE 10–15 kt</div><svg class="wx" viewBox="0 0 32 24" width="64" height="48" aria-hidden="true"><g fill="#C9D7E2"><circle cx="10" cy="10.5" r="4.5"/><circle cx="16.5" cy="8.5" r="5.5"/><circle cx="22.5" cy="11" r="4"/><rect x="9" y="10.5" width="14.5" height="4.5" rx="2.25"/></g><g stroke="#2E86C1" stroke-width="2" stroke-linecap="round"><line x1="12" y1="17.5" x2="10.5" y2="21.5"/><line x1="16.5" y1="18" x2="15" y2="22"/><line x1="21" y1="17.5" x2="19.5" y2="21.5"/></g></svg></div>
-      <div class="badges"><span class="badge b-mod">Moderate chop</span><span class="badge b-storm-md">Scattered storms</span></div><div class="pop">Rain 42% &middot; after 7 AM</div>
+      <div class="badges"><span class="badge b-mod">Moderate chop</span><span class="badge b-shower">Scattered showers</span></div><div class="pop">Rain 42% &middot; after 7 AM</div>
       <div class="note">Northeast winds 10 to 15 knots. Bay and inland waters a moderate chop. Scattered showers.</div>
     </div><div class="card">
       <h3>Thursday Night<span class="wxchip"><span class="temp">L 52&deg;</span></span></h3>
-      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-label="Wind"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(180 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
+      <div class="cardrow"><svg class="mini" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#eef6fb" stroke="#cfe3ee" stroke-width="2"/><text x="50" y="15" text-anchor="middle" fill="#2E86C1" font-size="12" font-weight="700">N</text><g transform="rotate(180 50 50)"><path d="M50 20 L59 50 L50 43 L41 50 Z" fill="#2E86C1"/><rect x="47.5" y="43" width="5" height="32" fill="#2E86C1"/></g></svg>
         <div class="wind">N 10–15 kt</div><svg class="wx" viewBox="0 0 32 24" width="64" height="48" aria-hidden="true"><g fill="#C9D7E2"><circle cx="10" cy="10.5" r="4.5"/><circle cx="16.5" cy="8.5" r="5.5"/><circle cx="22.5" cy="11" r="4"/><rect x="9" y="10.5" width="14.5" height="4.5" rx="2.25"/></g><g stroke="#2E86C1" stroke-width="2" stroke-linecap="round"><line x1="12" y1="17.5" x2="10.5" y2="21.5"/><line x1="16.5" y1="18" x2="15" y2="22"/><line x1="21" y1="17.5" x2="19.5" y2="21.5"/></g></svg></div>
       <div class="badges"><span class="badge b-mod">Moderate chop</span></div><div class="pop">Rain 36% &middot; before 7 PM</div>
       <div class="note">North winds 10 to 15 knots. Bay and inland waters a moderate chop.</div>
     </div>
   </div>
 
-  <div class="secbar">Tides &amp; Best Fishing &middot; Port Boca Grande</div>
+  <h2 class="secbar">Tides &amp; Best Fishing &middot; Port Boca Grande</h2>
   <div class="tgrid">
     <div class="tcard">
-      <div class="tcard-h">Mon, Dec 14</div>
-      <div class="tides"><span class="tide-ev tide-h">▲ 1:36 AM <b>1.6′</b></span> <span class="tide-ev tide-l">▼ 10:22 AM <b>0.0′</b></span></div>
-      <div class="sun">☀ 7:09 AM / 5:38 PM</div>
+      <h3 class="tcard-h">Mon, Dec 14</h3>
+      <div class="tides"><span class="tide-ev tide-h"><span aria-hidden="true">▲</span><span class="sr">High</span> 1:36 AM <b>1.6′</b></span> <span class="tide-ev tide-l"><span aria-hidden="true">▼</span><span class="sr">Low</span> 10:22 AM <b>0.0′</b></span></div>
+      <div class="sun"><span aria-hidden="true">☀</span> <span class="sr">Sunrise</span> 7:09 AM / <span class="sr">sunset</span> 5:38 PM</div>
       <div class="fish r2">
-        <span class="frate">🐟🐟<span style="opacity:.25">🐟🐟</span></span>
+        <span class="frate" aria-hidden="true">🐟🐟<span style="opacity:.25">🐟🐟</span></span>
         <span class="flabel">Fair fishing</span>
       </div>
       <div class="fwin">Best: 6:39 AM–8:39 AM · 4:08 PM–6:08 PM<small>dawn low light</small></div>
-      <svg viewBox="0 0 240 64" class="tc-svg" data-day="2026-12-14" role="img" aria-label="Tide curve"><rect x="68.3" y="6" width="19.3" height="46" class="tc-win"/><rect x="160.0" y="6" width="19.3" height="46" class="tc-win"/><line x1="73.1" y1="6" x2="73.1" y2="52" class="tc-sun"/><line x1="174.5" y1="6" x2="174.5" y2="52" class="tc-sun"/><polyline points="4,52 4.0,10.5 7.2,10.5 10.4,10.5 13.7,10.5 16.9,10.5 20.1,10.5 23.3,10.6 26.6,11.1 29.8,11.8 33.0,12.7 36.2,13.9 39.4,15.3 42.7,16.9 45.9,18.7 49.1,20.6 52.3,22.6 55.6,24.7 58.8,26.9 62.0,29.1 65.2,31.3 68.4,33.5 71.7,35.6 74.9,37.6 78.1,39.5 81.3,41.3 84.6,42.8 87.8,44.2 91.0,45.4 94.2,46.3 97.4,47.0 100.7,47.4 103.9,47.5 107.1,47.5 110.3,47.4 113.6,47.3 116.8,47.0 120.0,46.7 123.2,46.3 126.4,45.9 129.7,45.4 132.9,44.8 136.1,44.2 139.3,43.5 142.6,42.8 145.8,42.0 149.0,41.2 152.2,40.3 155.4,39.4 158.7,38.5 161.9,37.5 165.1,36.5 168.3,35.5 171.6,34.4 174.8,33.4 178.0,32.3 181.2,31.3 184.4,30.2 187.7,29.1 190.9,28.1 194.1,27.0 197.3,26.0 200.6,25.0 203.8,24.0 207.0,23.1 210.2,22.1 213.4,21.3 216.7,20.4 219.9,19.7 223.1,18.9 226.3,18.2 229.6,17.6 232.8,17.0 236.0,16.5 236,52" class="tc-area"/><polyline points="4.0,10.5 7.2,10.5 10.4,10.5 13.7,10.5 16.9,10.5 20.1,10.5 23.3,10.6 26.6,11.1 29.8,11.8 33.0,12.7 36.2,13.9 39.4,15.3 42.7,16.9 45.9,18.7 49.1,20.6 52.3,22.6 55.6,24.7 58.8,26.9 62.0,29.1 65.2,31.3 68.4,33.5 71.7,35.6 74.9,37.6 78.1,39.5 81.3,41.3 84.6,42.8 87.8,44.2 91.0,45.4 94.2,46.3 97.4,47.0 100.7,47.4 103.9,47.5 107.1,47.5 110.3,47.4 113.6,47.3 116.8,47.0 120.0,46.7 123.2,46.3 126.4,45.9 129.7,45.4 132.9,44.8 136.1,44.2 139.3,43.5 142.6,42.8 145.8,42.0 149.0,41.2 152.2,40.3 155.4,39.4 158.7,38.5 161.9,37.5 165.1,36.5 168.3,35.5 171.6,34.4 174.8,33.4 178.0,32.3 181.2,31.3 184.4,30.2 187.7,29.1 190.9,28.1 194.1,27.0 197.3,26.0 200.6,25.0 203.8,24.0 207.0,23.1 210.2,22.1 213.4,21.3 216.7,20.4 219.9,19.7 223.1,18.9 226.3,18.2 229.6,17.6 232.8,17.0 236.0,16.5" class="tc-line"/><circle cx="19.5" cy="10.5" r="2.4" class="tc-h"/><circle cx="104.2" cy="47.5" r="2.4" class="tc-l"/><text x="62.0" y="61" text-anchor="middle" class="tc-x">6a</text><text x="120.0" y="61" text-anchor="middle" class="tc-x">12p</text><text x="178.0" y="61" text-anchor="middle" class="tc-x">6p</text></svg>
+      <svg viewBox="0 0 240 64" class="tc-svg" data-day="2026-12-14" role="img" aria-label="Tide curve, Mon Dec 14"><rect x="68.3" y="6" width="19.3" height="46" class="tc-win"/><rect x="160.0" y="6" width="19.3" height="46" class="tc-win"/><line x1="73.1" y1="6" x2="73.1" y2="52" class="tc-sun"/><line x1="174.5" y1="6" x2="174.5" y2="52" class="tc-sun"/><polyline points="4,52 4.0,10.5 7.2,10.5 10.4,10.5 13.7,10.5 16.9,10.5 20.1,10.5 23.3,10.6 26.6,11.1 29.8,11.8 33.0,12.7 36.2,13.9 39.4,15.3 42.7,16.9 45.9,18.7 49.1,20.6 52.3,22.6 55.6,24.7 58.8,26.9 62.0,29.1 65.2,31.3 68.4,33.5 71.7,35.6 74.9,37.6 78.1,39.5 81.3,41.3 84.6,42.8 87.8,44.2 91.0,45.4 94.2,46.3 97.4,47.0 100.7,47.4 103.9,47.5 107.1,47.5 110.3,47.4 113.6,47.3 116.8,47.0 120.0,46.7 123.2,46.3 126.4,45.9 129.7,45.4 132.9,44.8 136.1,44.2 139.3,43.5 142.6,42.8 145.8,42.0 149.0,41.2 152.2,40.3 155.4,39.4 158.7,38.5 161.9,37.5 165.1,36.5 168.3,35.5 171.6,34.4 174.8,33.4 178.0,32.3 181.2,31.3 184.4,30.2 187.7,29.1 190.9,28.1 194.1,27.0 197.3,26.0 200.6,25.0 203.8,24.0 207.0,23.1 210.2,22.1 213.4,21.3 216.7,20.4 219.9,19.7 223.1,18.9 226.3,18.2 229.6,17.6 232.8,17.0 236.0,16.5 236,52" class="tc-area"/><polyline points="4.0,10.5 7.2,10.5 10.4,10.5 13.7,10.5 16.9,10.5 20.1,10.5 23.3,10.6 26.6,11.1 29.8,11.8 33.0,12.7 36.2,13.9 39.4,15.3 42.7,16.9 45.9,18.7 49.1,20.6 52.3,22.6 55.6,24.7 58.8,26.9 62.0,29.1 65.2,31.3 68.4,33.5 71.7,35.6 74.9,37.6 78.1,39.5 81.3,41.3 84.6,42.8 87.8,44.2 91.0,45.4 94.2,46.3 97.4,47.0 100.7,47.4 103.9,47.5 107.1,47.5 110.3,47.4 113.6,47.3 116.8,47.0 120.0,46.7 123.2,46.3 126.4,45.9 129.7,45.4 132.9,44.8 136.1,44.2 139.3,43.5 142.6,42.8 145.8,42.0 149.0,41.2 152.2,40.3 155.4,39.4 158.7,38.5 161.9,37.5 165.1,36.5 168.3,35.5 171.6,34.4 174.8,33.4 178.0,32.3 181.2,31.3 184.4,30.2 187.7,29.1 190.9,28.1 194.1,27.0 197.3,26.0 200.6,25.0 203.8,24.0 207.0,23.1 210.2,22.1 213.4,21.3 216.7,20.4 219.9,19.7 223.1,18.9 226.3,18.2 229.6,17.6 232.8,17.0 236.0,16.5" class="tc-line"/><circle cx="19.5" cy="10.5" r="2.4" class="tc-h"/><circle cx="104.2" cy="47.5" r="2.4" class="tc-l"/><text x="62.0" y="61" text-anchor="middle" class="tc-x">6a</text><text x="120.0" y="61" text-anchor="middle" class="tc-x">12p</text><text x="178.0" y="61" text-anchor="middle" class="tc-x">6p</text></svg>
     </div><div class="tcard">
-      <div class="tcard-h">Tue, Dec 15</div>
-      <div class="tides"><span class="tide-ev tide-h">▲ 2:20 AM <b>1.4′</b></span> <span class="tide-ev tide-l">▼ 10:58 AM <b>0.2′</b></span> <span class="tide-ev tide-h">▲ 6:44 PM <b>1.0′</b></span> <span class="tide-ev tide-l">▼ 10:40 PM <b>0.9′</b></span></div>
-      <div class="sun">☀ 7:10 AM / 5:38 PM</div>
+      <h3 class="tcard-h">Tue, Dec 15</h3>
+      <div class="tides"><span class="tide-ev tide-h"><span aria-hidden="true">▲</span><span class="sr">High</span> 2:20 AM <b>1.4′</b></span> <span class="tide-ev tide-l"><span aria-hidden="true">▼</span><span class="sr">Low</span> 10:58 AM <b>0.2′</b></span> <span class="tide-ev tide-h"><span aria-hidden="true">▲</span><span class="sr">High</span> 6:44 PM <b>1.0′</b></span> <span class="tide-ev tide-l"><span aria-hidden="true">▼</span><span class="sr">Low</span> 10:40 PM <b>0.9′</b></span></div>
+      <div class="sun"><span aria-hidden="true">☀</span> <span class="sr">Sunrise</span> 7:10 AM / <span class="sr">sunset</span> 5:38 PM</div>
       <div class="fish r2">
-        <span class="frate">🐟🐟<span style="opacity:.25">🐟🐟</span></span>
+        <span class="frate" aria-hidden="true">🐟🐟<span style="opacity:.25">🐟🐟</span></span>
         <span class="flabel">Fair fishing</span>
       </div>
       <div class="fwin">Best: 6:40 AM–8:40 AM · 4:08 PM–6:08 PM<small>dawn low light</small></div>
-      <svg viewBox="0 0 240 64" class="tc-svg" data-day="2026-12-15" role="img" aria-label="Tide curve"><rect x="68.4" y="6" width="19.3" height="46" class="tc-win"/><rect x="160.0" y="6" width="19.3" height="46" class="tc-win"/><line x1="73.3" y1="6" x2="73.3" y2="52" class="tc-sun"/><line x1="174.5" y1="6" x2="174.5" y2="52" class="tc-sun"/><polyline points="4,52 4.0,16.5 7.2,16.1 10.4,15.7 13.7,15.4 16.9,15.2 20.1,15.0 23.3,14.9 26.6,14.8 29.8,15.0 33.0,15.3 36.2,15.8 39.4,16.5 42.7,17.5 45.9,18.6 49.1,19.9 52.3,21.3 55.6,22.8 58.8,24.4 62.0,26.2 65.2,27.9 68.4,29.7 71.7,31.5 74.9,33.2 78.1,34.9 81.3,36.6 84.6,38.1 87.8,39.5 91.0,40.8 94.2,41.8 97.4,42.8 100.7,43.5 103.9,44.0 107.1,44.3 110.3,44.4 113.6,44.3 116.8,44.0 120.0,43.5 123.2,42.8 126.4,42.0 129.7,41.0 132.9,39.9 136.1,38.6 139.3,37.3 142.6,36.0 145.8,34.5 149.0,33.1 152.2,31.7 155.4,30.3 158.7,29.0 161.9,27.8 165.1,26.6 168.3,25.6 171.6,24.8 174.8,24.1 178.0,23.6 181.2,23.3 184.4,23.1 187.7,23.2 190.9,23.3 194.1,23.6 197.3,23.9 200.6,24.4 203.8,24.8 207.0,25.3 210.2,25.7 213.4,26.0 216.7,26.3 219.9,26.5 223.1,26.6 226.3,26.5 229.6,26.2 232.8,25.9 236.0,25.3 236,52" class="tc-area"/><polyline points="4.0,16.5 7.2,16.1 10.4,15.7 13.7,15.4 16.9,15.2 20.1,15.0 23.3,14.9 26.6,14.8 29.8,15.0 33.0,15.3 36.2,15.8 39.4,16.5 42.7,17.5 45.9,18.6 49.1,19.9 52.3,21.3 55.6,22.8 58.8,24.4 62.0,26.2 65.2,27.9 68.4,29.7 71.7,31.5 74.9,33.2 78.1,34.9 81.3,36.6 84.6,38.1 87.8,39.5 91.0,40.8 94.2,41.8 97.4,42.8 100.7,43.5 103.9,44.0 107.1,44.3 110.3,44.4 113.6,44.3 116.8,44.0 120.0,43.5 123.2,42.8 126.4,42.0 129.7,41.0 132.9,39.9 136.1,38.6 139.3,37.3 142.6,36.0 145.8,34.5 149.0,33.1 152.2,31.7 155.4,30.3 158.7,29.0 161.9,27.8 165.1,26.6 168.3,25.6 171.6,24.8 174.8,24.1 178.0,23.6 181.2,23.3 184.4,23.1 187.7,23.2 190.9,23.3 194.1,23.6 197.3,23.9 200.6,24.4 203.8,24.8 207.0,25.3 210.2,25.7 213.4,26.0 216.7,26.3 219.9,26.5 223.1,26.6 226.3,26.5 229.6,26.2 232.8,25.9 236.0,25.3" class="tc-line"/><circle cx="26.6" cy="14.8" r="2.4" class="tc-h"/><circle cx="110.0" cy="44.4" r="2.4" class="tc-l"/><circle cx="185.1" cy="23.1" r="2.4" class="tc-h"/><circle cx="223.1" cy="26.6" r="2.4" class="tc-l"/><text x="62.0" y="61" text-anchor="middle" class="tc-x">6a</text><text x="120.0" y="61" text-anchor="middle" class="tc-x">12p</text><text x="178.0" y="61" text-anchor="middle" class="tc-x">6p</text></svg>
+      <svg viewBox="0 0 240 64" class="tc-svg" data-day="2026-12-15" role="img" aria-label="Tide curve, Tue Dec 15"><rect x="68.4" y="6" width="19.3" height="46" class="tc-win"/><rect x="160.0" y="6" width="19.3" height="46" class="tc-win"/><line x1="73.3" y1="6" x2="73.3" y2="52" class="tc-sun"/><line x1="174.5" y1="6" x2="174.5" y2="52" class="tc-sun"/><polyline points="4,52 4.0,16.5 7.2,16.1 10.4,15.7 13.7,15.4 16.9,15.2 20.1,15.0 23.3,14.9 26.6,14.8 29.8,15.0 33.0,15.3 36.2,15.8 39.4,16.5 42.7,17.5 45.9,18.6 49.1,19.9 52.3,21.3 55.6,22.8 58.8,24.4 62.0,26.2 65.2,27.9 68.4,29.7 71.7,31.5 74.9,33.2 78.1,34.9 81.3,36.6 84.6,38.1 87.8,39.5 91.0,40.8 94.2,41.8 97.4,42.8 100.7,43.5 103.9,44.0 107.1,44.3 110.3,44.4 113.6,44.3 116.8,44.0 120.0,43.5 123.2,42.8 126.4,42.0 129.7,41.0 132.9,39.9 136.1,38.6 139.3,37.3 142.6,36.0 145.8,34.5 149.0,33.1 152.2,31.7 155.4,30.3 158.7,29.0 161.9,27.8 165.1,26.6 168.3,25.6 171.6,24.8 174.8,24.1 178.0,23.6 181.2,23.3 184.4,23.1 187.7,23.2 190.9,23.3 194.1,23.6 197.3,23.9 200.6,24.4 203.8,24.8 207.0,25.3 210.2,25.7 213.4,26.0 216.7,26.3 219.9,26.5 223.1,26.6 226.3,26.5 229.6,26.2 232.8,25.9 236.0,25.3 236,52" class="tc-area"/><polyline points="4.0,16.5 7.2,16.1 10.4,15.7 13.7,15.4 16.9,15.2 20.1,15.0 23.3,14.9 26.6,14.8 29.8,15.0 33.0,15.3 36.2,15.8 39.4,16.5 42.7,17.5 45.9,18.6 49.1,19.9 52.3,21.3 55.6,22.8 58.8,24.4 62.0,26.2 65.2,27.9 68.4,29.7 71.7,31.5 74.9,33.2 78.1,34.9 81.3,36.6 84.6,38.1 87.8,39.5 91.0,40.8 94.2,41.8 97.4,42.8 100.7,43.5 103.9,44.0 107.1,44.3 110.3,44.4 113.6,44.3 116.8,44.0 120.0,43.5 123.2,42.8 126.4,42.0 129.7,41.0 132.9,39.9 136.1,38.6 139.3,37.3 142.6,36.0 145.8,34.5 149.0,33.1 152.2,31.7 155.4,30.3 158.7,29.0 161.9,27.8 165.1,26.6 168.3,25.6 171.6,24.8 174.8,24.1 178.0,23.6 181.2,23.3 184.4,23.1 187.7,23.2 190.9,23.3 194.1,23.6 197.3,23.9 200.6,24.4 203.8,24.8 207.0,25.3 210.2,25.7 213.4,26.0 216.7,26.3 219.9,26.5 223.1,26.6 226.3,26.5 229.6,26.2 232.8,25.9 236.0,25.3" class="tc-line"/><circle cx="26.6" cy="14.8" r="2.4" class="tc-h"/><circle cx="110.0" cy="44.4" r="2.4" class="tc-l"/><circle cx="185.1" cy="23.1" r="2.4" class="tc-h"/><circle cx="223.1" cy="26.6" r="2.4" class="tc-l"/><text x="62.0" y="61" text-anchor="middle" class="tc-x">6a</text><text x="120.0" y="61" text-anchor="middle" class="tc-x">12p</text><text x="178.0" y="61" text-anchor="middle" class="tc-x">6p</text></svg>
     </div><div class="tcard">
-      <div class="tcard-h">Wed, Dec 16</div>
-      <div class="tides"><span class="tide-ev tide-h">▲ 3:17 AM <b>1.1′</b></span> <span class="tide-ev tide-l">▼ 11:32 AM <b>0.3′</b></span> <span class="tide-ev tide-h">▲ 7:01 PM <b>1.1′</b></span></div>
-      <div class="sun">☀ 7:11 AM / 5:39 PM</div>
+      <h3 class="tcard-h">Wed, Dec 16</h3>
+      <div class="tides"><span class="tide-ev tide-h"><span aria-hidden="true">▲</span><span class="sr">High</span> 3:17 AM <b>1.1′</b></span> <span class="tide-ev tide-l"><span aria-hidden="true">▼</span><span class="sr">Low</span> 11:32 AM <b>0.3′</b></span> <span class="tide-ev tide-h"><span aria-hidden="true">▲</span><span class="sr">High</span> 7:01 PM <b>1.1′</b></span></div>
+      <div class="sun"><span aria-hidden="true">☀</span> <span class="sr">Sunrise</span> 7:11 AM / <span class="sr">sunset</span> 5:39 PM</div>
       <div class="fish r2">
-        <span class="frate">🐟🐟<span style="opacity:.25">🐟🐟</span></span>
+        <span class="frate" aria-hidden="true">🐟🐟<span style="opacity:.25">🐟🐟</span></span>
         <span class="flabel">Fair fishing</span>
       </div>
       <div class="fwin">Best: 6:24 AM–8:24 AM<small>moving water at dawn</small></div>
-      <svg viewBox="0 0 240 64" class="tc-svg" data-day="2026-12-16" role="img" aria-label="Tide curve"><rect x="65.9" y="6" width="19.3" height="46" class="tc-win"/><line x1="73.4" y1="6" x2="73.4" y2="52" class="tc-sun"/><line x1="174.6" y1="6" x2="174.6" y2="52" class="tc-sun"/><polyline points="4,52 4.0,25.3 7.2,24.7 10.4,24.0 13.7,23.3 16.9,22.6 20.1,21.9 23.3,21.3 26.6,20.9 29.8,20.5 33.0,20.3 36.2,20.2 39.4,20.3 42.7,20.6 45.9,21.0 49.1,21.6 52.3,22.3 55.6,23.2 58.8,24.2 62.0,25.2 65.2,26.4 68.4,27.6 71.7,28.9 74.9,30.2 78.1,31.5 81.3,32.8 84.6,34.0 87.8,35.2 91.0,36.3 94.2,37.3 97.4,38.2 100.7,39.0 103.9,39.7 107.1,40.2 110.3,40.5 113.6,40.7 116.8,40.7 120.0,40.5 123.2,40.2 126.4,39.6 129.7,38.9 132.9,38.0 136.1,37.0 139.3,35.9 142.6,34.6 145.8,33.3 149.0,32.0 152.2,30.6 155.4,29.2 158.7,27.9 161.9,26.6 165.1,25.4 168.3,24.3 171.6,23.3 174.8,22.5 178.0,21.8 181.2,21.4 184.4,21.1 187.7,20.9 190.9,21.0 194.1,21.3 197.3,21.7 200.6,22.3 203.8,23.0 207.0,23.8 210.2,24.6 213.4,25.6 216.7,26.5 219.9,27.4 223.1,28.3 226.3,29.1 229.6,29.7 232.8,30.3 236.0,30.7 236,52" class="tc-area"/><polyline points="4.0,25.3 7.2,24.7 10.4,24.0 13.7,23.3 16.9,22.6 20.1,21.9 23.3,21.3 26.6,20.9 29.8,20.5 33.0,20.3 36.2,20.2 39.4,20.3 42.7,20.6 45.9,21.0 49.1,21.6 52.3,22.3 55.6,23.2 58.8,24.2 62.0,25.2 65.2,26.4 68.4,27.6 71.7,28.9 74.9,30.2 78.1,31.5 81.3,32.8 84.6,34.0 87.8,35.2 91.0,36.3 94.2,37.3 97.4,38.2 100.7,39.0 103.9,39.7 107.1,40.2 110.3,40.5 113.6,40.7 116.8,40.7 120.0,40.5 123.2,40.2 126.4,39.6 129.7,38.9 132.9,38.0 136.1,37.0 139.3,35.9 142.6,34.6 145.8,33.3 149.0,32.0 152.2,30.6 155.4,29.2 158.7,27.9 161.9,26.6 165.1,25.4 168.3,24.3 171.6,23.3 174.8,22.5 178.0,21.8 181.2,21.4 184.4,21.1 187.7,20.9 190.9,21.0 194.1,21.3 197.3,21.7 200.6,22.3 203.8,23.0 207.0,23.8 210.2,24.6 213.4,25.6 216.7,26.5 219.9,27.4 223.1,28.3 226.3,29.1 229.6,29.7 232.8,30.3 236.0,30.7" class="tc-line"/><circle cx="35.7" cy="20.2" r="2.4" class="tc-h"/><circle cx="115.5" cy="40.7" r="2.4" class="tc-l"/><circle cx="187.8" cy="20.9" r="2.4" class="tc-h"/><text x="62.0" y="61" text-anchor="middle" class="tc-x">6a</text><text x="120.0" y="61" text-anchor="middle" class="tc-x">12p</text><text x="178.0" y="61" text-anchor="middle" class="tc-x">6p</text></svg>
+      <svg viewBox="0 0 240 64" class="tc-svg" data-day="2026-12-16" role="img" aria-label="Tide curve, Wed Dec 16"><rect x="65.9" y="6" width="19.3" height="46" class="tc-win"/><line x1="73.4" y1="6" x2="73.4" y2="52" class="tc-sun"/><line x1="174.6" y1="6" x2="174.6" y2="52" class="tc-sun"/><polyline points="4,52 4.0,25.3 7.2,24.7 10.4,24.0 13.7,23.3 16.9,22.6 20.1,21.9 23.3,21.3 26.6,20.9 29.8,20.5 33.0,20.3 36.2,20.2 39.4,20.3 42.7,20.6 45.9,21.0 49.1,21.6 52.3,22.3 55.6,23.2 58.8,24.2 62.0,25.2 65.2,26.4 68.4,27.6 71.7,28.9 74.9,30.2 78.1,31.5 81.3,32.8 84.6,34.0 87.8,35.2 91.0,36.3 94.2,37.3 97.4,38.2 100.7,39.0 103.9,39.7 107.1,40.2 110.3,40.5 113.6,40.7 116.8,40.7 120.0,40.5 123.2,40.2 126.4,39.6 129.7,38.9 132.9,38.0 136.1,37.0 139.3,35.9 142.6,34.6 145.8,33.3 149.0,32.0 152.2,30.6 155.4,29.2 158.7,27.9 161.9,26.6 165.1,25.4 168.3,24.3 171.6,23.3 174.8,22.5 178.0,21.8 181.2,21.4 184.4,21.1 187.7,20.9 190.9,21.0 194.1,21.3 197.3,21.7 200.6,22.3 203.8,23.0 207.0,23.8 210.2,24.6 213.4,25.6 216.7,26.5 219.9,27.4 223.1,28.3 226.3,29.1 229.6,29.7 232.8,30.3 236.0,30.7 236,52" class="tc-area"/><polyline points="4.0,25.3 7.2,24.7 10.4,24.0 13.7,23.3 16.9,22.6 20.1,21.9 23.3,21.3 26.6,20.9 29.8,20.5 33.0,20.3 36.2,20.2 39.4,20.3 42.7,20.6 45.9,21.0 49.1,21.6 52.3,22.3 55.6,23.2 58.8,24.2 62.0,25.2 65.2,26.4 68.4,27.6 71.7,28.9 74.9,30.2 78.1,31.5 81.3,32.8 84.6,34.0 87.8,35.2 91.0,36.3 94.2,37.3 97.4,38.2 100.7,39.0 103.9,39.7 107.1,40.2 110.3,40.5 113.6,40.7 116.8,40.7 120.0,40.5 123.2,40.2 126.4,39.6 129.7,38.9 132.9,38.0 136.1,37.0 139.3,35.9 142.6,34.6 145.8,33.3 149.0,32.0 152.2,30.6 155.4,29.2 158.7,27.9 161.9,26.6 165.1,25.4 168.3,24.3 171.6,23.3 174.8,22.5 178.0,21.8 181.2,21.4 184.4,21.1 187.7,20.9 190.9,21.0 194.1,21.3 197.3,21.7 200.6,22.3 203.8,23.0 207.0,23.8 210.2,24.6 213.4,25.6 216.7,26.5 219.9,27.4 223.1,28.3 226.3,29.1 229.6,29.7 232.8,30.3 236.0,30.7" class="tc-line"/><circle cx="35.7" cy="20.2" r="2.4" class="tc-h"/><circle cx="115.5" cy="40.7" r="2.4" class="tc-l"/><circle cx="187.8" cy="20.9" r="2.4" class="tc-h"/><text x="62.0" y="61" text-anchor="middle" class="tc-x">6a</text><text x="120.0" y="61" text-anchor="middle" class="tc-x">12p</text><text x="178.0" y="61" text-anchor="middle" class="tc-x">6p</text></svg>
     </div><div class="tcard">
-      <div class="tcard-h">Thu, Dec 17</div>
-      <div class="tides"><span class="tide-ev tide-l">▼ 12:36 AM <b>0.7′</b></span> <span class="tide-ev tide-h">▲ 5:20 AM <b>0.9′</b></span> <span class="tide-ev tide-l">▼ 12:02 PM <b>0.5′</b></span> <span class="tide-ev tide-h">▲ 7:18 PM <b>1.2′</b></span></div>
-      <div class="sun">☀ 7:11 AM / 5:39 PM</div>
+      <h3 class="tcard-h">Thu, Dec 17</h3>
+      <div class="tides"><span class="tide-ev tide-l"><span aria-hidden="true">▼</span><span class="sr">Low</span> 12:36 AM <b>0.7′</b></span> <span class="tide-ev tide-h"><span aria-hidden="true">▲</span><span class="sr">High</span> 5:20 AM <b>0.9′</b></span> <span class="tide-ev tide-l"><span aria-hidden="true">▼</span><span class="sr">Low</span> 12:02 PM <b>0.5′</b></span> <span class="tide-ev tide-h"><span aria-hidden="true">▲</span><span class="sr">High</span> 7:18 PM <b>1.2′</b></span></div>
+      <div class="sun"><span aria-hidden="true">☀</span> <span class="sr">Sunrise</span> 7:11 AM / <span class="sr">sunset</span> 5:39 PM</div>
       <div class="fish r2">
-        <span class="frate">🐟🐟<span style="opacity:.25">🐟🐟</span></span>
+        <span class="frate" aria-hidden="true">🐟🐟<span style="opacity:.25">🐟🐟</span></span>
         <span class="flabel">Fair fishing</span>
       </div>
       <div class="fwin">Best: 7:41 AM–9:41 AM<small>moving water at dawn</small></div>
-      <svg viewBox="0 0 240 64" class="tc-svg" data-day="2026-12-17" role="img" aria-label="Tide curve"><rect x="78.3" y="6" width="19.3" height="46" class="tc-win"/><line x1="73.4" y1="6" x2="73.4" y2="52" class="tc-sun"/><line x1="174.6" y1="6" x2="174.6" y2="52" class="tc-sun"/><polyline points="4,52 4.0,30.7 7.2,30.9 10.4,31.0 13.7,30.9 16.9,30.7 20.1,30.4 23.3,30.0 26.6,29.5 29.8,29.0 33.0,28.5 36.2,27.9 39.4,27.4 42.7,27.0 45.9,26.6 49.1,26.3 52.3,26.1 55.6,26.1 58.8,26.1 62.0,26.3 65.2,26.7 68.4,27.1 71.7,27.6 74.9,28.3 78.1,29.0 81.3,29.7 84.6,30.6 87.8,31.4 91.0,32.2 94.2,33.1 97.4,33.8 100.7,34.5 103.9,35.2 107.1,35.7 110.3,36.2 113.6,36.5 116.8,36.7 120.0,36.8 123.2,36.7 126.4,36.5 129.7,36.0 132.9,35.4 136.1,34.6 139.3,33.6 142.6,32.5 145.8,31.4 149.0,30.1 152.2,28.8 155.4,27.4 158.7,26.1 161.9,24.7 165.1,23.5 168.3,22.3 171.6,21.2 174.8,20.3 178.0,19.5 181.2,18.8 184.4,18.4 187.7,18.1 190.9,18.0 194.1,18.2 197.3,18.6 200.6,19.2 203.8,20.0 207.0,21.1 210.2,22.3 213.4,23.6 216.7,25.1 219.9,26.6 223.1,28.2 226.3,29.7 229.6,31.2 232.8,32.7 236.0,34.0 236,52" class="tc-area"/><polyline points="4.0,30.7 7.2,30.9 10.4,31.0 13.7,30.9 16.9,30.7 20.1,30.4 23.3,30.0 26.6,29.5 29.8,29.0 33.0,28.5 36.2,27.9 39.4,27.4 42.7,27.0 45.9,26.6 49.1,26.3 52.3,26.1 55.6,26.1 58.8,26.1 62.0,26.3 65.2,26.7 68.4,27.1 71.7,27.6 74.9,28.3 78.1,29.0 81.3,29.7 84.6,30.6 87.8,31.4 91.0,32.2 94.2,33.1 97.4,33.8 100.7,34.5 103.9,35.2 107.1,35.7 110.3,36.2 113.6,36.5 116.8,36.7 120.0,36.8 123.2,36.7 126.4,36.5 129.7,36.0 132.9,35.4 136.1,34.6 139.3,33.6 142.6,32.5 145.8,31.4 149.0,30.1 152.2,28.8 155.4,27.4 158.7,26.1 161.9,24.7 165.1,23.5 168.3,22.3 171.6,21.2 174.8,20.3 178.0,19.5 181.2,18.8 184.4,18.4 187.7,18.1 190.9,18.0 194.1,18.2 197.3,18.6 200.6,19.2 203.8,20.0 207.0,21.1 210.2,22.3 213.4,23.6 216.7,25.1 219.9,26.6 223.1,28.2 226.3,29.7 229.6,31.2 232.8,32.7 236.0,34.0" class="tc-line"/><circle cx="9.8" cy="31.0" r="2.4" class="tc-l"/><circle cx="55.6" cy="26.1" r="2.4" class="tc-h"/><circle cx="120.3" cy="36.8" r="2.4" class="tc-l"/><circle cx="190.6" cy="18.0" r="2.4" class="tc-h"/><text x="62.0" y="61" text-anchor="middle" class="tc-x">6a</text><text x="120.0" y="61" text-anchor="middle" class="tc-x">12p</text><text x="178.0" y="61" text-anchor="middle" class="tc-x">6p</text></svg>
+      <svg viewBox="0 0 240 64" class="tc-svg" data-day="2026-12-17" role="img" aria-label="Tide curve, Thu Dec 17"><rect x="78.3" y="6" width="19.3" height="46" class="tc-win"/><line x1="73.4" y1="6" x2="73.4" y2="52" class="tc-sun"/><line x1="174.6" y1="6" x2="174.6" y2="52" class="tc-sun"/><polyline points="4,52 4.0,30.7 7.2,30.9 10.4,31.0 13.7,30.9 16.9,30.7 20.1,30.4 23.3,30.0 26.6,29.5 29.8,29.0 33.0,28.5 36.2,27.9 39.4,27.4 42.7,27.0 45.9,26.6 49.1,26.3 52.3,26.1 55.6,26.1 58.8,26.1 62.0,26.3 65.2,26.7 68.4,27.1 71.7,27.6 74.9,28.3 78.1,29.0 81.3,29.7 84.6,30.6 87.8,31.4 91.0,32.2 94.2,33.1 97.4,33.8 100.7,34.5 103.9,35.2 107.1,35.7 110.3,36.2 113.6,36.5 116.8,36.7 120.0,36.8 123.2,36.7 126.4,36.5 129.7,36.0 132.9,35.4 136.1,34.6 139.3,33.6 142.6,32.5 145.8,31.4 149.0,30.1 152.2,28.8 155.4,27.4 158.7,26.1 161.9,24.7 165.1,23.5 168.3,22.3 171.6,21.2 174.8,20.3 178.0,19.5 181.2,18.8 184.4,18.4 187.7,18.1 190.9,18.0 194.1,18.2 197.3,18.6 200.6,19.2 203.8,20.0 207.0,21.1 210.2,22.3 213.4,23.6 216.7,25.1 219.9,26.6 223.1,28.2 226.3,29.7 229.6,31.2 232.8,32.7 236.0,34.0 236,52" class="tc-area"/><polyline points="4.0,30.7 7.2,30.9 10.4,31.0 13.7,30.9 16.9,30.7 20.1,30.4 23.3,30.0 26.6,29.5 29.8,29.0 33.0,28.5 36.2,27.9 39.4,27.4 42.7,27.0 45.9,26.6 49.1,26.3 52.3,26.1 55.6,26.1 58.8,26.1 62.0,26.3 65.2,26.7 68.4,27.1 71.7,27.6 74.9,28.3 78.1,29.0 81.3,29.7 84.6,30.6 87.8,31.4 91.0,32.2 94.2,33.1 97.4,33.8 100.7,34.5 103.9,35.2 107.1,35.7 110.3,36.2 113.6,36.5 116.8,36.7 120.0,36.8 123.2,36.7 126.4,36.5 129.7,36.0 132.9,35.4 136.1,34.6 139.3,33.6 142.6,32.5 145.8,31.4 149.0,30.1 152.2,28.8 155.4,27.4 158.7,26.1 161.9,24.7 165.1,23.5 168.3,22.3 171.6,21.2 174.8,20.3 178.0,19.5 181.2,18.8 184.4,18.4 187.7,18.1 190.9,18.0 194.1,18.2 197.3,18.6 200.6,19.2 203.8,20.0 207.0,21.1 210.2,22.3 213.4,23.6 216.7,25.1 219.9,26.6 223.1,28.2 226.3,29.7 229.6,31.2 232.8,32.7 236.0,34.0" class="tc-line"/><circle cx="9.8" cy="31.0" r="2.4" class="tc-l"/><circle cx="55.6" cy="26.1" r="2.4" class="tc-h"/><circle cx="120.3" cy="36.8" r="2.4" class="tc-l"/><circle cx="190.6" cy="18.0" r="2.4" class="tc-h"/><text x="62.0" y="61" text-anchor="middle" class="tc-x">6a</text><text x="120.0" y="61" text-anchor="middle" class="tc-x">12p</text><text x="178.0" y="61" text-anchor="middle" class="tc-x">6p</text></svg>
     </div>
   </div>
+  </main>
 
   <footer>
     <div class="legend">
@@ -356,6 +381,7 @@
       <span><span class="dot" style="background:var(--win)"></span>Light chop</span>
       <span><span class="dot" style="background:var(--caution)"></span>Moderate chop</span>
       <span><span class="dot" style="background:var(--risk)"></span>Choppy / rough</span>
+      <span><span class="dot" style="background:#D6EAF8;border:1px solid #8aa0ad"></span>Showers, no thunder</span>
       <span><span class="dot" style="background:#8aa0ad"></span>Isolated storms</span>
       <span><span class="dot" style="background:var(--caution)"></span>Scattered storms</span>
       <span><span class="dot" style="background:var(--risk)"></span>Numerous storms</span>
@@ -365,8 +391,8 @@
       <a href="https://sector.brianbeals.com">Sector Screener</a> &middot;
       <a href="https://github.com/brianbeals/marine-forecast">GitHub</a> &middot;
       <a href="https://harbor.brianbeals.com">Harbor Spots</a></div>
-    <div class="byline"><svg viewBox="0 0 32 32" width="16" height="16" aria-label="Brian Beals"><rect width="32" height="32" rx="6" fill="#1E3A5F"/><text x="16" y="15" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="-apple-system,system-ui,sans-serif" font-size="16" font-weight="800" letter-spacing="-0.04em">BB</text></svg>&copy; Brian Beals &middot; brianbeals.com &middot; December 14, 2026</div>
-    <div class="built">Live NWS and NOAA services, rebuilt on every issuance &middot; Brian Beals, LLC</div>
+    <div class="byline"><svg viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1E3A5F"/><text x="16" y="15" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="-apple-system,system-ui,sans-serif" font-size="16" font-weight="800" letter-spacing="-0.04em">BB</text></svg>&copy; Brian Beals &middot; brianbeals.com &middot; December 14, 2026</div>
+    <div class="built">Live NWS and NOAA services, rebuilt on every issuance</div>
     <p>Wind and seas: NOAA / NWS Tampa Bay Ruskin FL, Coastal Waters Forecast (product CWFTBW), issued
     126 PM EST Mon Dec 14 2026. Bay and inland water state is reported as chop; Gulf seas shown from adjacent
     zone GMZ856. Tides: NOAA CO-OPS, Port Boca Grande (station 8725577), datum MLLW.
@@ -552,8 +578,8 @@
     // Live feed is authoritative, so retire the baked CWF advisory headline.
     document.querySelectorAll(".advisory").forEach(el => { el.style.display = "none"; });
     let box = document.getElementById("nwsAlerts");
-    if (!box) { box = document.createElement("div"); box.id = "nwsAlerts"; const h = document.querySelector("header"); if (h) h.insertAdjacentElement("afterend", box); }
-    if (!feats.length) { box.innerHTML = ""; return { ok: true, hasStormWarning: false }; }
+    if (!box) { box = document.createElement("div"); box.id = "nwsAlerts"; box.setAttribute("role", "status"); const h = document.querySelector("header"); if (h) h.insertAdjacentElement("afterend", box); }
+    if (!feats.length) { if (box.innerHTML !== "") box.innerHTML = ""; box.dataset.last = ""; return { ok: true, hasStormWarning: false }; }
     feats.sort((a, b) => (SEVRANK[b.properties.severity] || 0) - (SEVRANK[a.properties.severity] || 0));
     const OURZ = ["GMZ836", "GMZ856"];                       // the harbor + Gulf-run zones this page tracks
     const seen = new Set(); let html = "", storm = false;
@@ -576,7 +602,9 @@
               '<a class="ev" href="' + zurl + '" target="_blank" rel="noopener">\u26A0 ' + esc(ev) + ' \u2192</a>' +
               (hl ? '<span class="hl">' + hl + '</span>' : '') + '</div>';
     }
-    box.innerHTML = html;
+    // The box is a live region: write only when the alert set changes, so a
+    // new warning is announced once, not on every 5-minute refresh.
+    if (box.dataset.last !== html) { box.innerHTML = html; box.dataset.last = html; }
     return { ok: true, hasStormWarning: storm };
   }
 
@@ -650,18 +678,18 @@
         cls = "lv-mid";
       }
     }
+    // #liveAlert is baked into the page as an empty live region (role=status)
+    // and stays in the DOM; filling it is what gets it announced. Write only
+    // on change so the same ribbon is not re-read every refresh.
     let rib = document.getElementById("liveAlert");
-    if (msg) {
-      if (!rib) {
-        rib = document.createElement("div");
-        rib.id = "liveAlert";
-        banner.parentNode.insertBefore(rib, banner);
-      }
-      rib.className = "livealert " + cls;
-      rib.textContent = "\u26A0 Live: " + msg;
-    } else if (rib) {
-      rib.remove();
+    if (!rib) {
+      rib = document.createElement("div");
+      rib.id = "liveAlert"; rib.setAttribute("role", "status");
+      banner.parentNode.insertBefore(rib, banner);
     }
+    const text = msg ? "\u26A0 Live: " + msg : "";
+    if (rib.textContent !== text) rib.textContent = text;
+    rib.className = msg ? "livealert " + cls : "";
   }
 
   async function refresh() {
@@ -738,17 +766,34 @@
         (off ? "nexrad-n0q-m" + String(off).padStart(2, "0") + "m" : "nexrad-n0q") +
         "&_=" + bucket;
   }
-  let idx = 0;
-  function step() {
-    frames.forEach(({f}, i) => f.classList.toggle("on", i === idx));
-    const off = frames[idx].off;
+  // Pause control (WCAG 2.2.2). The loop runs until paused; paused shows the
+  // newest frame. Starts paused when the reader asks for reduced motion.
+  const btn = document.getElementById("radarbtn");
+  const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let idx = 0, timer = null, paused = false;
+  function show(i) {
+    frames.forEach(({f}, k) => f.classList.toggle("on", k === i));
+    const off = frames[i].off;
     stamp.textContent = off ? "\u2212" + off + " min" : "now";
+  }
+  function step() {
+    show(idx);
     const hold = idx === frames.length - 1 ? 1500 : 480;
     idx = (idx + 1) % frames.length;
-    setTimeout(step, hold);
+    timer = setTimeout(step, hold);
   }
+  function setPaused(p) {
+    paused = p;
+    clearTimeout(timer);
+    if (p) { idx = 0; show(frames.length - 1); } else { step(); }
+    if (btn) {
+      btn.textContent = p ? "Play" : "Pause";
+      btn.setAttribute("aria-label", p ? "Play radar animation" : "Pause radar animation");
+    }
+  }
+  if (btn) btn.addEventListener("click", () => setPaused(!paused));
   mqDark.addEventListener("change", loadBase);
-  loadBase(); loadFrames(); step();
+  loadBase(); loadFrames(); setPaused(mqMotion.matches);
   setInterval(loadFrames, 300000);
 })();
 </script>

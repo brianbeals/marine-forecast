@@ -1,15 +1,19 @@
 {
   "issued": "126 PM EST Mon Dec 14 2026",
-  "generated_utc": "2026-12-14T19:05:20Z",
+  "generated_utc": "2026-12-14T19:21:33Z",
   "zone": "GMZ836",
-  "verdict": "marginal",
-  "summary": "Marginal boating day. Winds 15\u201320 kt, choppy on the bay. Scattered showers and storms build through the afternoon and evening and can spike local seas and gusts. Rain around 33%. Run the pass and any Gulf legs before early afternoon.",
+  "verdict": "no-go",
+  "summary": "No go. Small Craft Advisory in effect through Wednesday morning. Winds 15\u201320 kt, choppy on the bay. Scattered showers this morning. Scattered showers with isolated thunderstorms late. Storms can spike local seas and gusts fast. Rain around 33%.",
   "wind": {
     "dir": "S",
     "speed": "15\u201320 kt"
   },
   "water": "Choppy",
-  "storms": "Scattered storms",
+  "storms": "Isolated storms",
+  "showers": "Scattered showers",
+  "advisories": [
+    "Small Craft Advisory in effect through Wednesday morning"
+  ],
   "rain_pct": 33,
   "gulf_seas": "Around 4 feet, occasionally to 5 feet",
   "source": "NWS Tampa Bay, Coastal Waters Forecast (CWFTBW)",
