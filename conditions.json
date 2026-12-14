@@ -1,9 +1,9 @@
 {
   "issued": "305 PM EST Mon Dec 14 2026",
-  "generated_utc": "2026-12-14T20:37:17Z",
+  "generated_utc": "2026-12-14T20:48:29Z",
   "zone": "GMZ836",
   "verdict": "no-go",
-  "summary": "No go. Small Craft Advisory in effect through Wednesday morning. Winds 20\u201325 kt, rough on the bay. Scattered showers this evening. Scattered thunderstorms. Widespread showers after midnight. Storms can spike local seas and gusts fast. Rain around 93%.",
+  "summary": "No go. Small Craft Advisory in effect through Wednesday morning. Limiting factor: rough water on the bay. Winds 20\u201325 kt, rough on the bay. Scattered showers this evening. Scattered thunderstorms. Widespread showers after midnight. Storms can spike local seas and gusts fast. Rain around 93%.",
   "wind": {
     "dir": "S",
     "speed": "20\u201325 kt"
@@ -16,6 +16,15 @@
   ],
   "rain_pct": 93,
   "gulf_seas": "5 to 6 feet, occasionally to 8 feet",
+  "verdict_factors": [
+    "rough water on the bay"
+  ],
+  "gulf_run": {
+    "verdict": "no-go",
+    "seas_ft": 6,
+    "period_s": 5,
+    "summary": "Pass and Gulf run: No go. Gulf seas 6 ft. Small Craft Advisory in effect through Wednesday morning. No daylight left today."
+  },
   "pass_current": {
     "station": "ACT8316",
     "name": "Boca Grande Pass, Charlotte Harbor",
