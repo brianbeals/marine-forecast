@@ -1,77 +1,70 @@
 {
-  "issued": "706 PM EST Mon Dec 14 2026",
-  "generated_utc": "2026-12-15T00:15:15Z",
+  "issued": "323 AM EST Tue Dec 15 2026",
+  "generated_utc": "2026-12-15T08:30:23Z",
   "zone": "GMZ836",
   "verdict": "no-go",
-  "summary": "No go (Small Craft Advisory). Limiting factor tonight: rough water on the bay. Tonight: S 15\u201320 kt, rough on the bay. Scattered showers this evening. Scattered thunderstorms. Widespread showers after midnight. Storms can spike local seas and gusts fast. Rain around 93%.",
+  "summary": "No go (Small Craft Advisory). Today: SW 10\u201315 kt, choppy on the bay. Widespread showers. Scattered thunderstorms early this morning, then isolated thunderstorms late this morning and afternoon. Storms can spike local seas and gusts fast. Rain around 100%. Wind against tide in Boca Grande Pass 8 AM to 9 AM: 1.8 kt ebb against a 13 kt SW wind. Expect a short, steep chop in the pass. Slack is 12:31 PM.",
   "wind": {
-    "dir": "S",
-    "speed": "15\u201320 kt"
+    "dir": "SW",
+    "speed": "10\u201315 kt"
   },
-  "period": "Tonight",
-  "water": "Rough",
+  "period": "Today",
+  "water": "Choppy",
   "storms": "Scattered storms",
   "showers": "Widespread showers",
   "advisories": [
     "Small Craft Advisory in effect through Wednesday morning"
   ],
-  "rain_pct": 93,
-  "gulf_seas": "5 to 6 feet, occasionally to 8 feet",
-  "verdict_factors": [
-    "rough water on the bay"
-  ],
+  "rain_pct": 100,
+  "gulf_seas": "4 to 6 feet, occasionally to 8 feet",
+  "verdict_factors": [],
   "gulf_run": {
     "verdict": "no-go",
     "seas_ft": 6,
     "period_s": 6,
-    "summary": "Pass and Gulf run: No go (Small Craft Advisory). Gulf seas 6 ft. No daylight left today."
+    "summary": "Pass and Gulf run: No go (Small Craft Advisory). Gulf seas 6 ft."
   },
   "pass_current": {
     "station": "ACT8316",
     "name": "Boca Grande Pass, Charlotte Harbor",
     "events": [
       {
-        "time": "2026-12-14T01:10",
+        "time": "2026-12-15T02:15",
         "type": "flood",
-        "kt": 1.4
+        "kt": 1.2
       },
       {
-        "time": "2026-12-14T04:06",
+        "time": "2026-12-15T05:04",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-14T08:15",
+        "time": "2026-12-15T09:03",
         "type": "ebb",
-        "kt": 2.2
+        "kt": 1.8
       },
       {
-        "time": "2026-12-14T11:58",
+        "time": "2026-12-15T12:31",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-14T15:05",
+        "time": "2026-12-15T15:38",
         "type": "flood",
-        "kt": 2.4
+        "kt": 2.3
       },
       {
-        "time": "2026-12-14T19:31",
+        "time": "2026-12-15T19:45",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-14T21:40",
+        "time": "2026-12-15T22:31",
         "type": "ebb",
-        "kt": 0.4
-      },
-      {
-        "time": "2026-12-14T23:21",
-        "type": "slack",
-        "kt": 0.0
+        "kt": 0.7
       }
     ],
-    "wind_against_tide": null
+    "wind_against_tide": "Wind against tide in Boca Grande Pass 8 AM to 9 AM: 1.8 kt ebb against a 13 kt SW wind. Expect a short, steep chop in the pass. Slack is 12:31 PM."
   },
   "source": "NWS Tampa Bay, Coastal Waters Forecast (CWFTBW)",
   "url": "https://weather.brianbeals.com/"
