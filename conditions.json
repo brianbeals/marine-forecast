@@ -1,6 +1,6 @@
 {
   "issued": "319 AM EST Wed Dec 16 2026",
-  "generated_utc": "2026-12-16T08:31:21Z",
+  "generated_utc": "2026-12-16T13:29:44Z",
   "zone": "GMZ836",
   "verdict": "marginal",
   "summary": "Marginal boating day (Small Craft Advisory). Limiting factor today: choppy water on the bay. Today: N 10\u201315 kt, choppy on the bay. No showers or storms in the forecast.",
@@ -23,7 +23,7 @@
   "gulf_run": {
     "verdict": "no-go",
     "seas_ft": 8,
-    "period_s": 7,
+    "period_s": 8,
     "summary": "Pass and Gulf run: No go. Gulf seas 8 ft. Small Craft Advisory."
   },
   "pass_current": {
@@ -73,6 +73,7 @@
     ],
     "wind_against_tide": null
   },
+  "hourly_wind": true,
   "source": "NWS Tampa Bay, Coastal Waters Forecast (CWFTBW)",
   "url": "https://weather.brianbeals.com/"
 }
