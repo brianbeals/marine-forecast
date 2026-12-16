@@ -1,28 +1,28 @@
 {
-  "issued": "300 PM EST Tue Dec 15 2026",
-  "generated_utc": "2026-12-15T20:15:24Z",
+  "issued": "807 PM EST Tue Dec 15 2026",
+  "generated_utc": "2026-12-16T01:15:23Z",
   "zone": "GMZ836",
   "verdict": "no-go",
-  "summary": "No go (Small Craft Advisory). This evening and tonight: NW 10\u201315 kt, choppy on the bay. Showers until early morning. Rain around 96%.",
+  "summary": "No go (Small Craft Advisory). Wednesday: N 15\u201320 kt, choppy on the bay. No showers or storms in the forecast.",
   "wind": {
-    "dir": "NW",
-    "speed": "10\u201315 kt"
+    "dir": "N",
+    "speed": "15\u201320 kt"
   },
-  "period": "This evening and tonight",
+  "period": "Wednesday",
   "water": "Choppy",
   "storms": null,
-  "showers": "Showers",
+  "showers": null,
   "advisories": [
     "Small Craft Advisory in effect through Wednesday morning"
   ],
-  "rain_pct": 96,
-  "gulf_seas": "4 to 6 feet, occasionally to 8 feet, building to 5 to 8 feet, occasionally to 10 feet after midnight",
+  "rain_pct": null,
+  "gulf_seas": "5 to 8 feet, occasionally to 10 feet",
   "verdict_factors": [],
   "gulf_run": {
     "verdict": "no-go",
-    "seas_ft": 6,
-    "period_s": 7,
-    "summary": "Pass and Gulf run: No go (Small Craft Advisory). Gulf seas 6 ft. No daylight left today."
+    "seas_ft": 8,
+    "period_s": 6,
+    "summary": "Pass and Gulf run: No go (Small Craft Advisory). Gulf seas 8 ft."
   },
   "pass_current": {
     "station": "ACT8316",
