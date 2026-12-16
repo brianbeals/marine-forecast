@@ -1,67 +1,74 @@
 {
-  "issued": "807 PM EST Tue Dec 15 2026",
-  "generated_utc": "2026-12-16T01:15:23Z",
+  "issued": "319 AM EST Wed Dec 16 2026",
+  "generated_utc": "2026-12-16T08:31:21Z",
   "zone": "GMZ836",
-  "verdict": "no-go",
-  "summary": "No go (Small Craft Advisory). Wednesday: N 15\u201320 kt, choppy on the bay. No showers or storms in the forecast.",
+  "verdict": "marginal",
+  "summary": "Marginal boating day (Small Craft Advisory). Limiting factor today: choppy water on the bay. Today: N 10\u201315 kt, choppy on the bay. No showers or storms in the forecast.",
   "wind": {
     "dir": "N",
-    "speed": "15\u201320 kt"
+    "speed": "10\u201315 kt"
   },
-  "period": "Wednesday",
+  "period": "Today",
   "water": "Choppy",
   "storms": null,
   "showers": null,
   "advisories": [
-    "Small Craft Advisory in effect through Wednesday morning"
+    "Small Craft Advisory in effect until noon EST today"
   ],
-  "rain_pct": null,
+  "rain_pct": 0,
   "gulf_seas": "5 to 8 feet, occasionally to 10 feet",
-  "verdict_factors": [],
+  "verdict_factors": [
+    "choppy water on the bay"
+  ],
   "gulf_run": {
     "verdict": "no-go",
     "seas_ft": 8,
-    "period_s": 6,
-    "summary": "Pass and Gulf run: No go (Small Craft Advisory). Gulf seas 8 ft."
+    "period_s": 7,
+    "summary": "Pass and Gulf run: No go. Gulf seas 8 ft. Small Craft Advisory."
   },
   "pass_current": {
     "station": "ACT8316",
     "name": "Boca Grande Pass, Charlotte Harbor",
     "events": [
       {
-        "time": "2026-12-15T02:15",
+        "time": "2026-12-16T00:54",
+        "type": "slack",
+        "kt": 0.0
+      },
+      {
+        "time": "2026-12-16T03:24",
         "type": "flood",
-        "kt": 1.2
+        "kt": 1.1
       },
       {
-        "time": "2026-12-15T05:04",
+        "time": "2026-12-16T06:15",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-15T09:03",
+        "time": "2026-12-16T09:59",
         "type": "ebb",
-        "kt": 1.8
+        "kt": 1.4
       },
       {
-        "time": "2026-12-15T12:31",
+        "time": "2026-12-16T13:03",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-15T15:38",
+        "time": "2026-12-16T16:10",
         "type": "flood",
-        "kt": 2.3
+        "kt": 2.1
       },
       {
-        "time": "2026-12-15T19:45",
+        "time": "2026-12-16T20:02",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-15T22:31",
+        "time": "2026-12-16T23:22",
         "type": "ebb",
-        "kt": 0.7
+        "kt": 1.1
       }
     ],
     "wind_against_tide": null
