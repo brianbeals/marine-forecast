@@ -1,28 +1,26 @@
 {
-  "issued": "912 AM EST Thu Dec 17 2026",
-  "generated_utc": "2026-12-17T14:29:13Z",
+  "issued": "222 PM EST Thu Dec 17 2026",
+  "generated_utc": "2026-12-17T19:30:44Z",
   "zone": "GMZ836",
-  "verdict": "marginal",
-  "summary": "Marginal boating day. Limiting factor today: rain chance 64%. Today: N 10\u201315 kt, moderate chop on the bay. Showers likely this morning, then a chance of showers early this afternoon. Rain around 64%. Best time for the pass and any Gulf legs: 2 PM\u20135 PM.",
+  "verdict": "good",
+  "summary": "Good boating window. This evening and tonight: NE 10\u201315 kt, moderate chop on the bay. No showers or storms in the forecast.",
   "wind": {
-    "dir": "N",
+    "dir": "NE",
     "speed": "10\u201315 kt"
   },
-  "period": "Today",
+  "period": "This evening and tonight",
   "water": "Moderate chop",
   "storms": null,
-  "showers": "Showers likely",
+  "showers": null,
   "advisories": [],
-  "rain_pct": 64,
-  "gulf_seas": "2 to 3 feet",
-  "verdict_factors": [
-    "rain chance 64%"
-  ],
+  "rain_pct": 14,
+  "gulf_seas": "3 to 4 feet, occasionally to 5 feet",
+  "verdict_factors": [],
   "gulf_run": {
-    "verdict": "marginal",
-    "seas_ft": 3,
-    "period_s": 7,
-    "summary": "Pass and Gulf run: Marginal. Gulf seas 3 ft. The harbor verdict above covers the run out."
+    "verdict": "no-go",
+    "seas_ft": 4,
+    "period_s": 4,
+    "summary": "Pass and Gulf run: No go. Gulf seas 4 ft. No daylight left today."
   },
   "pass_current": {
     "station": "ACT8316",
