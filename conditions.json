@@ -1,14 +1,14 @@
 {
-  "issued": "318 AM EST Fri Dec 18 2026",
-  "generated_utc": "2026-12-18T08:30:22Z",
+  "issued": "934 AM EST Fri Dec 18 2026",
+  "generated_utc": "2026-12-18T14:45:17Z",
   "zone": "GMZ836",
   "verdict": "caution",
-  "summary": "Boatable with caution. Limiting factor today: chance of showers. Today: NE 10\u201315 kt, moderate chop on the bay. A chance of showers late.",
+  "summary": "Boatable with caution. Limiting factor today: chance of showers. Rest of today: NE 10\u201315 kt, moderate chop on the bay. A chance of showers late.",
   "wind": {
     "dir": "NE",
     "speed": "10\u201315 kt"
   },
-  "period": "Today",
+  "period": "Rest of today",
   "water": "Moderate chop",
   "storms": null,
   "showers": "Chance of showers",
