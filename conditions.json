@@ -1,26 +1,26 @@
 {
-  "issued": "201 PM EST Fri Dec 18 2026",
-  "generated_utc": "2026-12-18T19:15:21Z",
+  "issued": "755 PM EST Fri Dec 18 2026",
+  "generated_utc": "2026-12-19T01:01:42Z",
   "zone": "GMZ836",
   "verdict": "good",
-  "summary": "Good boating window. This afternoon: NE 10\u201315 kt, moderate chop on the bay. No showers or storms in the forecast.",
+  "summary": "Good boating window. Overnight: N 10\u201315 kt, moderate chop on the bay. Isolated showers this evening.",
   "wind": {
-    "dir": "NE",
+    "dir": "N",
     "speed": "10\u201315 kt"
   },
-  "period": "This afternoon",
+  "period": "Overnight",
   "water": "Moderate chop",
   "storms": null,
-  "showers": null,
+  "showers": "Isolated showers",
   "advisories": [],
-  "rain_pct": 10,
-  "gulf_seas": "2 to 3 feet",
+  "rain_pct": 21,
+  "gulf_seas": "Around 2 feet",
   "verdict_factors": [],
   "gulf_run": {
-    "verdict": "marginal",
+    "verdict": "no-go",
     "seas_ft": 3,
-    "period_s": 4,
-    "summary": "Pass and Gulf run: Marginal. Gulf seas 3 ft."
+    "period_s": 3,
+    "summary": "Pass and Gulf run: No go. Gulf seas 3 ft. No daylight left today."
   },
   "pass_current": {
     "station": "ACT8316",
