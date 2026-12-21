@@ -1,58 +1,58 @@
 {
-  "issued": "803 PM EST Sun Dec 20 2026",
-  "generated_utc": "2026-12-21T01:15:21Z",
+  "issued": "315 AM EST Mon Dec 21 2026",
+  "generated_utc": "2026-12-21T08:30:25Z",
   "zone": "GMZ836",
   "verdict": "good",
-  "summary": "Good boating window. Overnight: NE 5\u201310 kt, light chop on the bay. No showers or storms in the forecast.",
+  "summary": "Good boating window. Today: NE 5\u201310 kt, light chop on the bay. A slight chance of showers late this morning and afternoon.",
   "wind": {
     "dir": "NE",
     "speed": "5\u201310 kt"
   },
-  "period": "Overnight",
+  "period": "Today",
   "water": "Light chop",
   "storms": null,
-  "showers": null,
+  "showers": "Slight chance of showers",
   "advisories": [],
-  "rain_pct": 1,
-  "gulf_seas": "Around 2 feet",
+  "rain_pct": 27,
+  "gulf_seas": "Around 2 feet this morning, then 1 foot or less",
   "verdict_factors": [],
   "gulf_run": {
-    "verdict": "no-go",
-    "seas_ft": 3,
-    "period_s": 6,
-    "summary": "Pass and Gulf run: No go. Gulf seas 3 ft. No daylight left today."
+    "verdict": "good",
+    "seas_ft": 2,
+    "period_s": 5,
+    "summary": "Pass and Gulf run: Go. Gulf seas 2 ft."
   },
   "pass_current": {
     "station": "ACT8316",
     "name": "Boca Grande Pass, Charlotte Harbor",
     "events": [
       {
-        "time": "2026-12-20T01:40",
+        "time": "2026-12-21T02:25",
         "type": "ebb",
-        "kt": 2.6
+        "kt": 3.1
       },
       {
-        "time": "2026-12-20T05:41",
+        "time": "2026-12-21T06:35",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-20T08:49",
+        "time": "2026-12-21T09:40",
         "type": "flood",
-        "kt": 2.6
+        "kt": 3.1
       },
       {
-        "time": "2026-12-20T13:46",
-        "type": "slack",
-        "kt": 0.0
-      },
-      {
-        "time": "2026-12-20T18:56",
+        "time": "2026-12-21T14:40",
         "type": "flood",
-        "kt": 1.8
+        "kt": 0.3
       },
       {
-        "time": "2026-12-20T22:06",
+        "time": "2026-12-21T19:46",
+        "type": "flood",
+        "kt": 2.0
+      },
+      {
+        "time": "2026-12-21T22:50",
         "type": "slack",
         "kt": 0.0
       }
