@@ -1,14 +1,14 @@
 {
-  "issued": "358 PM EST Sun Dec 20 2026",
-  "generated_utc": "2026-12-20T21:15:20Z",
+  "issued": "803 PM EST Sun Dec 20 2026",
+  "generated_utc": "2026-12-21T01:15:21Z",
   "zone": "GMZ836",
   "verdict": "good",
-  "summary": "Good boating window. This evening and tonight: NE 5\u201310 kt, light chop on the bay. No showers or storms in the forecast.",
+  "summary": "Good boating window. Overnight: NE 5\u201310 kt, light chop on the bay. No showers or storms in the forecast.",
   "wind": {
     "dir": "NE",
     "speed": "5\u201310 kt"
   },
-  "period": "This evening and tonight",
+  "period": "Overnight",
   "water": "Light chop",
   "storms": null,
   "showers": null,
