@@ -1,28 +1,31 @@
 {
-  "issued": "942 AM EST Tue Dec 22 2026",
-  "generated_utc": "2026-12-22T15:01:24Z",
+  "issued": "355 PM EST Tue Dec 22 2026",
+  "generated_utc": "2026-12-22T21:15:23Z",
   "zone": "GMZ836",
   "verdict": "caution",
-  "summary": "Boatable with caution. Limiting factor today: isolated storms. Today: E 10 kt, light chop on the bay. Scattered showers with isolated thunderstorms late. Storms can spike local seas and gusts fast.",
+  "summary": "Boatable with caution. Small Craft Advisory from Thursday afternoon. Limiting factors tonight: chance of showers and rain chance 41%. This evening and tonight: SE 10\u201315 kt, moderate chop on the bay. A chance of showers early this evening. Rain around 41%.",
   "wind": {
-    "dir": "E",
-    "speed": "10 kt"
+    "dir": "SE",
+    "speed": "10\u201315 kt"
   },
-  "period": "Today",
-  "water": "Light chop",
-  "storms": "Isolated storms",
-  "showers": "Scattered showers",
-  "advisories": [],
-  "rain_pct": 29,
-  "gulf_seas": "Around 2 feet",
+  "period": "This evening and tonight",
+  "water": "Moderate chop",
+  "storms": null,
+  "showers": "Chance of showers",
+  "advisories": [
+    "Small Craft Advisory in effect from Thursday afternoon through Saturday morning"
+  ],
+  "rain_pct": 41,
+  "gulf_seas": "2 to 4 feet, occasionally to 5 feet",
   "verdict_factors": [
-    "isolated storms"
+    "chance of showers",
+    "rain chance 41%"
   ],
   "gulf_run": {
-    "verdict": "caution",
-    "seas_ft": 2,
+    "verdict": "no-go",
+    "seas_ft": 4,
     "period_s": 3,
-    "summary": "Pass and Gulf run: Caution. Gulf seas 2 ft. The harbor verdict above covers the run out."
+    "summary": "Pass and Gulf run: No go. Gulf seas 4 ft. No daylight left today."
   },
   "pass_current": {
     "station": "ACT8316",
