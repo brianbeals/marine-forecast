@@ -1,14 +1,14 @@
 {
-  "issued": "355 PM EST Tue Dec 22 2026",
-  "generated_utc": "2026-12-22T21:15:23Z",
+  "issued": "744 PM EST Tue Dec 22 2026",
+  "generated_utc": "2026-12-23T00:45:26Z",
   "zone": "GMZ836",
   "verdict": "caution",
-  "summary": "Boatable with caution. Small Craft Advisory from Thursday afternoon. Limiting factors tonight: chance of showers and rain chance 41%. This evening and tonight: SE 10\u201315 kt, moderate chop on the bay. A chance of showers early this evening. Rain around 41%.",
+  "summary": "Boatable with caution. Small Craft Advisory from Thursday afternoon. Limiting factors tonight: chance of showers and rain chance 41%. Tonight: SE 10\u201315 kt, moderate chop on the bay. A chance of showers early this evening. Rain around 41%.",
   "wind": {
     "dir": "SE",
     "speed": "10\u201315 kt"
   },
-  "period": "This evening and tonight",
+  "period": "Tonight",
   "water": "Moderate chop",
   "storms": null,
   "showers": "Chance of showers",
