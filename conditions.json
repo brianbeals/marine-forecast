@@ -1,12 +1,12 @@
 {
-  "issued": "315 AM EST Wed Dec 23 2026",
-  "generated_utc": "2026-12-23T08:30:27Z",
+  "issued": "924 AM EST Wed Dec 23 2026",
+  "generated_utc": "2026-12-23T14:30:35Z",
   "zone": "GMZ836",
   "verdict": "good",
-  "summary": "Good boating window. Small Craft Advisory from Thursday morning. Today: SE 15 kt, moderate chop on the bay. Isolated showers early this morning.",
+  "summary": "Good boating window. Small Craft Advisory from Thursday morning. Today: SE 10\u201315 kt, moderate chop on the bay. Isolated showers early this morning.",
   "wind": {
     "dir": "SE",
-    "speed": "15 kt"
+    "speed": "10\u201315 kt"
   },
   "period": "Today",
   "water": "Moderate chop",
@@ -15,7 +15,7 @@
   "advisories": [
     "Small Craft Advisory in effect from Thursday morning through Saturday morning"
   ],
-  "rain_pct": 16,
+  "rain_pct": 15,
   "gulf_seas": "2 to 3 feet",
   "verdict_factors": [],
   "gulf_run": {
