@@ -1,57 +1,65 @@
 {
-  "issued": "802 PM EST Wed Dec 23 2026",
-  "generated_utc": "2026-12-24T01:15:30Z",
+  "issued": "250 AM EST Thu Dec 24 2026",
+  "generated_utc": "2026-12-24T08:00:35Z",
   "zone": "GMZ836",
   "verdict": "marginal",
-  "summary": "Marginal boating day. Small Craft Advisory from Thursday morning. Limiting factor tonight: chance of storms. Tonight: S 20 kt, moderate chop on the bay. A chance of showers and thunderstorms late this evening and overnight. Storms can spike local seas and gusts fast. Rain around 41%.",
+  "summary": "Marginal boating day (Small Craft Advisory from 10 AM EST this morning). Limiting factors today: gusts to 24 kt, choppy water on the bay, chance of storms and rain chance 69%. Today: S 10\u201315 kt, choppy on the bay. A chance of showers and thunderstorms late this morning and early afternoon. Showers likely with a chance of thunderstorms late. Storms can spike local seas and gusts fast. Rain around 69%.",
   "wind": {
     "dir": "S",
-    "speed": "20 kt"
+    "speed": "10\u201315 kt"
   },
-  "period": "Tonight",
-  "water": "Moderate chop",
+  "period": "Today",
+  "water": "Choppy",
   "storms": "Chance of storms",
-  "showers": "Chance of showers",
+  "showers": "Showers likely",
   "advisories": [
-    "Small Craft Advisory in effect from Thursday morning through Saturday morning"
+    "Small Craft Advisory in effect from 10 AM EST this morning through Saturday morning"
   ],
-  "rain_pct": 41,
-  "gulf_seas": "3 to 4 feet, occasionally to 5 feet",
+  "rain_pct": 69,
+  "gulf_seas": "2 to 3 feet, building to 3 to 5 feet, occasionally to 6 feet this afternoon",
   "verdict_factors": [
-    "chance of storms"
+    "gusts to 24 kt",
+    "choppy water on the bay",
+    "chance of storms",
+    "rain chance 69%"
   ],
   "gulf_run": {
     "verdict": "no-go",
-    "seas_ft": 4,
+    "seas_ft": 7,
     "period_s": 5,
-    "summary": "Pass and Gulf run: No go. Gulf seas 4 ft. No daylight left today."
+    "summary": "Pass and Gulf run: No go. Gulf seas 7 ft. Small Craft Advisory from 10 AM EST this morning."
   },
   "pass_current": {
     "station": "ACT8316",
     "name": "Boca Grande Pass, Charlotte Harbor",
     "events": [
       {
-        "time": "2026-12-23T04:00",
-        "type": "ebb",
-        "kt": 3.7
-      },
-      {
-        "time": "2026-12-23T08:16",
+        "time": "2026-12-24T00:27",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-23T11:12",
-        "type": "flood",
-        "kt": 3.4
+        "time": "2026-12-24T04:52",
+        "type": "ebb",
+        "kt": 3.7
       },
       {
-        "time": "2026-12-23T16:21",
-        "type": "flood",
-        "kt": 0.5
+        "time": "2026-12-24T09:05",
+        "type": "slack",
+        "kt": 0.0
       },
       {
-        "time": "2026-12-23T21:22",
+        "time": "2026-12-24T11:59",
+        "type": "flood",
+        "kt": 3.3
+      },
+      {
+        "time": "2026-12-24T17:12",
+        "type": "flood",
+        "kt": 0.4
+      },
+      {
+        "time": "2026-12-24T22:10",
         "type": "flood",
         "kt": 2.4
       }
