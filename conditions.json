@@ -1,14 +1,14 @@
 {
-  "issued": "316 PM EST Fri Dec 25 2026",
-  "generated_utc": "2026-12-25T20:30:22Z",
+  "issued": "750 PM EST Fri Dec 25 2026",
+  "generated_utc": "2026-12-26T01:00:54Z",
   "zone": "GMZ836",
   "verdict": "no-go",
-  "summary": "No go (Small Craft Advisory). This evening and tonight: NE 15\u201320 kt, choppy on the bay. No showers or storms in the forecast.",
+  "summary": "No go (Small Craft Advisory). Tonight: NE 20 kt, choppy on the bay. No showers or storms in the forecast.",
   "wind": {
     "dir": "NE",
-    "speed": "15\u201320 kt"
+    "speed": "20 kt"
   },
-  "period": "This evening and tonight",
+  "period": "Tonight",
   "water": "Choppy",
   "storms": null,
   "showers": null,
