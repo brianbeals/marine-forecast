@@ -1,28 +1,26 @@
 {
-  "issued": "939 AM EST Sun Dec 27 2026",
-  "generated_utc": "2026-12-27T14:45:21Z",
+  "issued": "226 PM EST Sun Dec 27 2026",
+  "generated_utc": "2026-12-27T19:30:27Z",
   "zone": "GMZ836",
-  "verdict": "caution",
-  "summary": "Boatable with caution. Limiting factor today: scattered showers. Today: E 5 kt, light chop on the bay. Scattered showers this morning.",
+  "verdict": "good",
+  "summary": "Good boating window. This evening and tonight: NW 5\u201310 kt, moderate chop on the bay. A slight chance of showers early this evening.",
   "wind": {
-    "dir": "E",
-    "speed": "5 kt"
+    "dir": "NW",
+    "speed": "5\u201310 kt"
   },
-  "period": "Today",
-  "water": "Light chop",
+  "period": "This evening and tonight",
+  "water": "Moderate chop",
   "storms": null,
-  "showers": "Scattered showers",
+  "showers": "Slight chance of showers",
   "advisories": [],
-  "rain_pct": 28,
-  "gulf_seas": "Around 2 feet this morning, then 1 foot or less",
-  "verdict_factors": [
-    "scattered showers"
-  ],
+  "rain_pct": 11,
+  "gulf_seas": "2 to 4 feet, occasionally to 5 feet",
+  "verdict_factors": [],
   "gulf_run": {
-    "verdict": "caution",
-    "seas_ft": 2,
+    "verdict": "no-go",
+    "seas_ft": 4,
     "period_s": 6,
-    "summary": "Pass and Gulf run: Caution. Gulf seas 2 ft. The harbor verdict above covers the run out."
+    "summary": "Pass and Gulf run: No go. Gulf seas 4 ft. No daylight left today."
   },
   "pass_current": {
     "station": "ACT8316",
