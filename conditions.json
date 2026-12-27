@@ -1,58 +1,70 @@
 {
-  "issued": "700 PM EST Sat Dec 26 2026",
-  "generated_utc": "2026-12-27T00:15:19Z",
+  "issued": "320 AM EST Sun Dec 27 2026",
+  "generated_utc": "2026-12-27T08:30:20Z",
   "zone": "GMZ836",
-  "verdict": "good",
-  "summary": "Good boating window. Tonight: NE 5\u201310 kt, light chop on the bay. No showers or storms in the forecast.",
+  "verdict": "caution",
+  "summary": "Boatable with caution. Limiting factor today: scattered showers. Today: E 5 kt, light chop on the bay. Scattered showers this morning.",
   "wind": {
-    "dir": "NE",
-    "speed": "5\u201310 kt"
+    "dir": "E",
+    "speed": "5 kt"
   },
-  "period": "Tonight",
+  "period": "Today",
   "water": "Light chop",
   "storms": null,
-  "showers": null,
+  "showers": "Scattered showers",
   "advisories": [],
-  "rain_pct": 5,
-  "gulf_seas": "2 to 3 feet",
-  "verdict_factors": [],
+  "rain_pct": 28,
+  "gulf_seas": "Around 2 feet this morning, then 1 foot or less",
+  "verdict_factors": [
+    "scattered showers"
+  ],
   "gulf_run": {
-    "verdict": "no-go",
-    "seas_ft": 4,
-    "period_s": 7,
-    "summary": "Pass and Gulf run: No go. Gulf seas 4 ft. No daylight left today."
+    "verdict": "caution",
+    "seas_ft": 2,
+    "period_s": 6,
+    "summary": "Pass and Gulf run: Caution. Gulf seas 2 ft. The harbor verdict above covers the run out."
   },
   "pass_current": {
     "station": "ACT8316",
     "name": "Boca Grande Pass, Charlotte Harbor",
     "events": [
       {
-        "time": "2026-12-26T02:17",
-        "type": "slack",
-        "kt": 0.0
-      },
-      {
-        "time": "2026-12-26T06:40",
-        "type": "ebb",
-        "kt": 3.3
-      },
-      {
-        "time": "2026-12-26T10:39",
-        "type": "slack",
-        "kt": 0.0
-      },
-      {
-        "time": "2026-12-26T13:32",
+        "time": "2026-12-27T00:05",
         "type": "flood",
-        "kt": 2.9
+        "kt": 2.0
       },
       {
-        "time": "2026-12-26T18:32",
+        "time": "2026-12-27T03:18",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-26T20:04",
+        "time": "2026-12-27T07:32",
+        "type": "ebb",
+        "kt": 2.8
+      },
+      {
+        "time": "2026-12-27T11:20",
+        "type": "slack",
+        "kt": 0.0
+      },
+      {
+        "time": "2026-12-27T14:15",
+        "type": "flood",
+        "kt": 2.7
+      },
+      {
+        "time": "2026-12-27T18:33",
+        "type": "slack",
+        "kt": 0.0
+      },
+      {
+        "time": "2026-12-27T20:29",
+        "type": "ebb",
+        "kt": 0.4
+      },
+      {
+        "time": "2026-12-27T21:57",
         "type": "slack",
         "kt": 0.0
       }
