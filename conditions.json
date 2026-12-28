@@ -1,6 +1,6 @@
 {
-  "issued": "320 AM EST Mon Dec 28 2026",
-  "generated_utc": "2026-12-28T08:30:20Z",
+  "issued": "1020 AM EST Mon Dec 28 2026",
+  "generated_utc": "2026-12-28T15:30:23Z",
   "zone": "GMZ836",
   "verdict": "good",
   "summary": "Good boating window. Today: N 10\u201315 kt, moderate chop on the bay. No showers or storms in the forecast.",
@@ -19,7 +19,7 @@
   "gulf_run": {
     "verdict": "marginal",
     "seas_ft": 4,
-    "period_s": 5,
+    "period_s": 6,
     "summary": "Pass and Gulf run: Marginal. Gulf seas 4 ft."
   },
   "pass_current": {
