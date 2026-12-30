@@ -1,14 +1,14 @@
 {
-  "issued": "158 PM EST Tue Dec 29 2026",
-  "generated_utc": "2026-12-29T19:15:22Z",
+  "issued": "217 AM EST Wed Dec 30 2026",
+  "generated_utc": "2026-12-30T07:30:18Z",
   "zone": "GMZ836",
   "verdict": "good",
-  "summary": "Good boating window. This evening and tonight: N 10\u201315 kt, moderate chop on the bay. No showers or storms in the forecast.",
+  "summary": "Good boating window. Today: N 10\u201315 kt, moderate chop on the bay. No showers or storms in the forecast.",
   "wind": {
     "dir": "N",
     "speed": "10\u201315 kt"
   },
-  "period": "This evening and tonight",
+  "period": "Today",
   "water": "Moderate chop",
   "storms": null,
   "showers": null,
@@ -17,49 +17,54 @@
   "gulf_seas": "2 to 3 feet",
   "verdict_factors": [],
   "gulf_run": {
-    "verdict": "no-go",
+    "verdict": "caution",
     "seas_ft": 3,
-    "period_s": 7,
-    "summary": "Pass and Gulf run: No go. Gulf seas 3 ft. No daylight left today."
+    "period_s": 5,
+    "summary": "Pass and Gulf run: Caution. Gulf seas 3 ft."
   },
   "pass_current": {
     "station": "ACT8316",
     "name": "Boca Grande Pass, Charlotte Harbor",
     "events": [
       {
-        "time": "2026-12-29T02:35",
+        "time": "2026-12-30T01:31",
+        "type": "slack",
+        "kt": 0.0
+      },
+      {
+        "time": "2026-12-30T03:59",
         "type": "flood",
-        "kt": 1.4
+        "kt": 1.2
       },
       {
-        "time": "2026-12-29T05:36",
+        "time": "2026-12-30T07:07",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-29T09:16",
+        "time": "2026-12-30T10:16",
         "type": "ebb",
-        "kt": 1.6
+        "kt": 0.9
       },
       {
-        "time": "2026-12-29T12:24",
+        "time": "2026-12-30T12:44",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-29T15:28",
+        "time": "2026-12-30T16:00",
         "type": "flood",
-        "kt": 2.3
+        "kt": 2.0
       },
       {
-        "time": "2026-12-29T19:11",
+        "time": "2026-12-30T19:39",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2026-12-29T22:24",
+        "time": "2026-12-30T23:28",
         "type": "ebb",
-        "kt": 1.1
+        "kt": 1.5
       }
     ],
     "wind_against_tide": null
