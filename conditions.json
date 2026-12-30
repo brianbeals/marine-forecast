@@ -1,14 +1,14 @@
 {
-  "issued": "217 AM EST Wed Dec 30 2026",
-  "generated_utc": "2026-12-30T07:30:18Z",
+  "issued": "913 AM EST Wed Dec 30 2026",
+  "generated_utc": "2026-12-30T14:30:38Z",
   "zone": "GMZ836",
   "verdict": "good",
-  "summary": "Good boating window. Today: N 10\u201315 kt, moderate chop on the bay. No showers or storms in the forecast.",
+  "summary": "Good boating window. This afternoon: N 10\u201315 kt, moderate chop on the bay. No showers or storms in the forecast.",
   "wind": {
     "dir": "N",
     "speed": "10\u201315 kt"
   },
-  "period": "Today",
+  "period": "This afternoon",
   "water": "Moderate chop",
   "storms": null,
   "showers": null,
