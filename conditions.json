@@ -1,28 +1,69 @@
 {
-  "issued": "320 AM EST Thu Dec 31 2026",
-  "generated_utc": "2026-12-31T08:31:02Z",
+  "issued": "1034 AM EST Thu Dec 31 2026",
+  "generated_utc": "2026-12-31T15:45:15Z",
   "zone": "GMZ836",
   "verdict": "good",
-  "summary": "Good boating window. Today: N 10\u201315 kt, moderate chop on the bay. No showers or storms in the forecast.",
+  "summary": "Good boating window. Rest of today: N 10\u201315 kt, moderate chop on the bay. No showers or storms in the forecast.",
   "wind": {
     "dir": "N",
     "speed": "10\u201315 kt"
   },
-  "period": "Today",
+  "period": "Rest of today",
   "water": "Moderate chop",
   "storms": null,
   "showers": null,
   "advisories": [],
-  "rain_pct": 2,
-  "gulf_seas": "2 to 4 feet, occasionally to 5 feet",
+  "rain_pct": 0,
+  "gulf_seas": "2 to 3 feet",
   "verdict_factors": [],
   "gulf_run": {
-    "verdict": "marginal",
-    "seas_ft": 4,
+    "verdict": "caution",
+    "seas_ft": 3,
     "period_s": 5,
-    "summary": "Pass and Gulf run: Marginal. Gulf seas 4 ft."
+    "summary": "Pass and Gulf run: Caution. Gulf seas 3 ft."
   },
-  "pass_current": null,
+  "pass_current": {
+    "station": "ACT8316",
+    "name": "Boca Grande Pass, Charlotte Harbor",
+    "events": [
+      {
+        "time": "2026-12-31T03:08",
+        "type": "slack",
+        "kt": 0.0
+      },
+      {
+        "time": "2026-12-31T05:38",
+        "type": "flood",
+        "kt": 1.2
+      },
+      {
+        "time": "2026-12-31T09:26",
+        "type": "slack",
+        "kt": 0.0
+      },
+      {
+        "time": "2026-12-31T11:31",
+        "type": "ebb",
+        "kt": 0.3
+      },
+      {
+        "time": "2026-12-31T12:50",
+        "type": "slack",
+        "kt": 0.0
+      },
+      {
+        "time": "2026-12-31T16:33",
+        "type": "flood",
+        "kt": 1.8
+      },
+      {
+        "time": "2026-12-31T20:07",
+        "type": "slack",
+        "kt": 0.0
+      }
+    ],
+    "wind_against_tide": null
+  },
   "hourly_wind": true,
   "source": "NWS Tampa Bay, Coastal Waters Forecast (CWFTBW)",
   "url": "https://weather.brianbeals.com/"
