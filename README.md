@@ -21,6 +21,10 @@ static `index.html`:
 | FWC HAB current status (ArcGIS feature layer) | Red tide sample status near the harbor | No |
 | CO-OPS latest obs, Fort Myers 8725520 | Live wind + water temp | No |
 
+NOAA's tide and current predictions are also kept in `saved_predictions.json`, about 60 days at a time and refreshed
+weekly. The build reads it when NOAA's tide service is down. Predictions don't change day to day, so the page shows the
+same times either way. With neither, the tide section says the times are unavailable.
+
 The page leads with a condition-based verdict line (chop, storm risk, rain, and
 any advisory scored into a plain good / caution / marginal / no-go call), then
 situational lines: the
@@ -99,7 +103,7 @@ America/New_York).
 
 ## What's here
 
-This repo holds the published site: the rendered `index.html`, the custom-domain
-`CNAME`, `robots.txt`, and the page assets. The build code that fetches the data and renders
+This repo holds the published site: the rendered `index.html`, `conditions.json`,
+`saved_predictions.json`, the custom-domain `CNAME`, `robots.txt`, and the page assets. The build code that fetches the data and renders
 the page lives in a separate private repository, so the pipeline itself isn't
 part of this repo.
