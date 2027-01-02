@@ -1,58 +1,58 @@
 {
-  "issued": "900 PM EST Fri Jan 1 2027",
-  "generated_utc": "2027-01-02T02:15:14Z",
+  "issued": "326 AM EST Sat Jan 2 2027",
+  "generated_utc": "2027-01-02T08:45:14Z",
   "zone": "GMZ836",
   "verdict": "good",
-  "summary": "Good boating window. Saturday: NE 5\u201310 kt, light chop on the bay. No showers or storms in the forecast.",
+  "summary": "Good boating window. Today: NE 5\u201310 kt, light chop on the bay. No showers or storms in the forecast.",
   "wind": {
     "dir": "NE",
     "speed": "5\u201310 kt"
   },
-  "period": "Saturday",
+  "period": "Today",
   "water": "Light chop",
   "storms": null,
   "showers": null,
   "advisories": [],
-  "rain_pct": null,
+  "rain_pct": 0,
   "gulf_seas": "1 foot or less",
   "verdict_factors": [],
   "gulf_run": {
     "verdict": "good",
-    "seas_ft": 2,
+    "seas_ft": 1,
     "period_s": 3,
-    "summary": "Pass and Gulf run: Go. Gulf seas 2 ft."
+    "summary": "Pass and Gulf run: Go. Gulf seas 1 ft."
   },
   "pass_current": {
     "station": "ACT8316",
     "name": "Boca Grande Pass, Charlotte Harbor",
     "events": [
       {
-        "time": "2027-01-01T00:27",
+        "time": "2027-01-02T01:23",
         "type": "ebb",
-        "kt": 1.8
+        "kt": 2.1
       },
       {
-        "time": "2027-01-01T04:33",
+        "time": "2027-01-02T05:40",
         "type": "slack",
         "kt": 0.0
       },
       {
-        "time": "2027-01-01T07:24",
+        "time": "2027-01-02T08:39",
         "type": "flood",
-        "kt": 1.4
+        "kt": 1.9
       },
       {
-        "time": "2027-01-01T12:02",
+        "time": "2027-01-02T13:15",
         "type": "flood",
-        "kt": 0.2
+        "kt": 0.4
       },
       {
-        "time": "2027-01-01T17:06",
+        "time": "2027-01-02T17:59",
         "type": "flood",
-        "kt": 1.6
+        "kt": 1.5
       },
       {
-        "time": "2027-01-01T20:47",
+        "time": "2027-01-02T21:32",
         "type": "slack",
         "kt": 0.0
       }
